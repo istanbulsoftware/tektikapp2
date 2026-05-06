@@ -1,0 +1,8 @@
+﻿:host { display:block; }
+.page-shell { max-width: 860px; margin:0 auto; }
+.contract-meta { display:grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.contract-meta div { padding: 10px; border-radius: 12px; background: rgba(255,255,255,.95); }
+.contract-meta span { display:block; color:#6683ad; font-size:.8rem; }
+.contract-meta strong { color:#1f4278; }
+.contract-body { border-radius: 14px; padding: 12px; background: rgba(255,255,255,.95); }
+.contract-body p { margin: 6px 0 12px; color:#3a6297; line-height:1.4; }

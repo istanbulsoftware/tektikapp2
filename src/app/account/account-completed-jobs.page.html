@@ -1,0 +1,36 @@
+<div class="ion-page">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Tamamlanan Gorevlerim</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="completed-jobs-page">
+    <div class="page-shell">
+      <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+      <section class="job-list" *ngIf="items.length; else emptyState">
+        <article class="job-card" *ngFor="let item of items" (click)="openDetail(item)">
+          <div class="top">
+            <strong>{{ item.title }}</strong>
+            <span class="status">{{ item.statusLabel }}</span>
+          </div>
+          <small>{{ item.pickupAddress }}</small>
+          <small>{{ item.destinationAddress }}</small>
+          <div class="meta">
+            <span>{{ item.amount | number:'1.2-2' }} TL</span>
+            <span>{{ item.updatedAt | date:'dd.MM.yyyy HH:mm' }}</span>
+          </div>
+        </article>
+      </section>
+
+      <ng-template #emptyState>
+        <section class="empty" *ngIf="!isLoading">
+          <h3>Tamamlanan gorev yok</h3>
+          <p>Bitirdiginiz gorevler burada listelenecek.</p>
+        </section>
+      </ng-template>
+    </div>
+  </ion-content>
+</div>
+

@@ -1,0 +1,173 @@
+.form-wrap {
+  display: grid;
+  gap: 10px;
+}
+
+.form-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-title h2 {
+  margin: 0;
+  color: #1d457d;
+  font-size: 1rem;
+}
+
+.search-label {
+  color: #274c86;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.maps-search-input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #c7d6ed;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 0.95rem;
+  color: #1d3f74;
+  background: #fff;
+}
+
+.maps-note {
+  margin-top: -2px;
+}
+
+.quick-labels {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quick-label {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #35598f;
+  box-shadow: inset 0 0 0 1px rgba(183, 205, 240, 0.82);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.quick-label.active {
+  background: rgba(47, 117, 203, 0.12);
+  color: #1d4c8f;
+  box-shadow: inset 0 0 0 1px rgba(47, 117, 203, 0.38);
+}
+
+ion-item {
+  --border-radius: 12px;
+  --background: rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(183, 205, 240, 0.72);
+}
+
+.coordinate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.save-btn {
+  --background: #39a7c0;
+  --border-radius: 12px;
+}
+
+.list-wrap {
+  display: grid;
+  gap: 10px;
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.address-item {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(183, 205, 240, 0.72);
+}
+
+.address-item ion-icon {
+  font-size: 20px;
+  color: #2f75cb;
+}
+
+.address-item strong {
+  color: #1d457d;
+}
+
+.favorite-badge {
+  display: inline-flex;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(241, 197, 66, 0.18);
+  color: #8c6800;
+  font-size: 0.68rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.label-badge {
+  display: inline-flex;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(47, 117, 203, 0.12);
+  color: #2f75cb;
+  font-size: 0.68rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.label-badge.work {
+  background: rgba(47, 163, 120, 0.12);
+  color: #21845f;
+}
+
+.label-badge.other {
+  background: rgba(120, 128, 140, 0.12);
+  color: #687387;
+}
+
+.address-main {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.address-item p {
+  margin: 0;
+  color: #6682aa;
+  font-size: 0.88rem;
+}
+
+.address-main small {
+  color: #6f87a9;
+  font-size: 0.76rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}

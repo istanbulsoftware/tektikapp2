@@ -1,0 +1,100 @@
+﻿<ion-content [fullscreen]="true" class="tow-page">
+  <div class="map-area">
+    <div #mapCanvas class="map-canvas"></div>
+    <div class="map-overlay"></div>
+
+    <ion-button fill="solid" class="locate-btn" (click)="locatePickup()">
+      <ion-icon slot="icon-only" name="locate-outline"></ion-icon>
+    </ion-button>
+  </div>
+
+  <section class="panel">
+    <h1>Yol Yardim Cagir</h1>
+
+    <div class="tow-wait-insight" [ngClass]="'tone-' + demandTone">
+      <div>
+        <strong>Tahmini ekip bulunma süresi</strong>
+        <span>{{ estimatedWaitMinutes }} dk</span>
+      </div>
+      <small>{{ demandLabel }} · {{ dispatchHintText }}</small>
+    </div>
+
+    <div class="address-cards">
+      <article (click)="openAddressModal('pickup')">
+        <small>Araç Konumu</small>
+        <strong>{{ pickupAddress.address }}</strong>
+      </article>
+      <article (click)="openAddressModal('destination')">
+        <small>Cekim Noktasi</small>
+        <strong>{{ destinationAddress.address }}</strong>
+      </article>
+    </div>
+
+    <h2>Araç Tipi</h2>
+    <div class="vehicle-options">
+      <button
+        type="button"
+        *ngFor="let item of vehicleOptions"
+        [class.active]="selectedVehicleType === item.id"
+        (click)="selectVehicleType(item.id)">
+        {{ item.label }}
+      </button>
+    </div>
+
+    <h2>Araç Durumu</h2>
+    <div class="vehicle-options condition-options">
+      <button
+        type="button"
+        *ngFor="let item of conditionOptions"
+        [class.active]="selectedVehicleCondition === item.id"
+        (click)="selectVehicleCondition(item.id)">
+        {{ item.label }}
+      </button>
+    </div>
+
+    <ion-item lines="none" class="note-input">
+      <ion-textarea autoGrow="true" rows="2" placeholder="Ek not (opsiyonel)" [(ngModel)]="note"></ion-textarea>
+    </ion-item>
+
+  </section>
+
+  <div class="bottom-dock">
+    <div class="price-box">
+      <span>Mesafe: {{ distanceKm | number: '1.1-1' }} km</span>
+      <strong>{{ estimatedPrice | number: '1.2-2' }} TL</strong>
+    </div>
+    <ion-button expand="block" class="tow-call-btn" (click)="createTowRequest()" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Olusturuluyor...' : 'Yol Yardim Cagir' }}
+    </ion-button>
+  </div>
+
+  <ion-modal [isOpen]="isAddressModalOpen" (didDismiss)="closeAddressModal()" class="tow-address-modal">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar>
+          <ion-title>{{ addressTarget === 'pickup' ? 'Araç Konumu Sec' : 'Cekim Noktasi Sec' }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeAddressModal()">Kapat</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="address-modal-content">
+        <div class="address-modal-body">
+          <button type="button" class="saved-item" *ngFor="let item of savedAddresses" (click)="chooseAddress(item)">
+            <ion-icon name="location-outline"></ion-icon>
+            <div>
+              <strong>{{ item.label }}</strong>
+              <small>{{ item.addressLine }}</small>
+            </div>
+          </button>
+          <ion-note *ngIf="savedAddresses.length === 0">Kayitli adres bulunamadi.</ion-note>
+
+          <ion-button expand="block" fill="outline" routerLink="/account/addresses" (click)="closeAddressModal()">
+            Adreslerimi Yonet
+          </ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+

@@ -1,0 +1,230 @@
+:host {
+  display: block;
+}
+
+.tabs-shell {
+  min-height: 100%;
+}
+
+.customer-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10010;
+  pointer-events: none;
+}
+
+.customer-toolbar {
+  --background: transparent;
+  --border-width: 0;
+  --min-height: calc(env(safe-area-inset-top) + 54px);
+  padding: calc(env(safe-area-inset-top) + 2px) 12px 6px;
+  pointer-events: none;
+}
+
+.customer-toolbar ion-buttons,
+.customer-toolbar ion-button {
+  pointer-events: auto;
+}
+
+.header-mode-btn,
+.header-action-btn {
+  --background: rgba(255, 255, 255, 0.92);
+  --background-hover: rgba(255, 255, 255, 0.98);
+  --background-activated: rgba(255, 255, 255, 0.98);
+  --border-radius: 18px;
+  --color: #315181;
+  min-height: 46px;
+  margin: 0;
+  box-shadow:
+    0 12px 24px rgba(39, 66, 112, 0.12),
+    inset 0 0 0 1px rgba(181, 202, 235, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.chat-header-btn {
+  position: relative;
+}
+
+.chat-unread-badge {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  padding: 0 5px;
+  background: #2eba63;
+  color: #fff;
+  font-size: 0.64rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(46, 186, 99, 0.42);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  animation: headerUnreadPop 1.8s ease-in-out infinite;
+}
+
+.header-mode-btn {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.header-mode-btn ion-icon {
+  font-size: 1.1rem;
+}
+
+.customer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-action-btn {
+  --padding-start: 0;
+  --padding-end: 0;
+  width: 46px;
+  min-width: 46px;
+}
+
+.header-action-btn ion-icon {
+  font-size: 1.15rem;
+}
+
+.header-action-btn.active,
+.header-action-btn.profile.active {
+  --background: linear-gradient(180deg, #7fc2d8 0%, #65aec8 100%);
+  --background-hover: linear-gradient(180deg, #7fc2d8 0%, #65aec8 100%);
+  --background-activated: linear-gradient(180deg, #7fc2d8 0%, #65aec8 100%);
+  --color: #ffffff;
+  box-shadow: 0 14px 28px rgba(57, 167, 192, 0.28);
+}
+
+ion-tabs.customer-tabs.with-customer-header {
+  padding-top: calc(env(safe-area-inset-top) + 62px);
+}
+
+:host-context(.md) {
+  .customer-toolbar {
+    --min-height: calc(env(safe-area-inset-top) + 50px);
+    padding: calc(env(safe-area-inset-top) + 1px) 12px 5px;
+  }
+
+  ion-tabs.customer-tabs.with-customer-header {
+    padding-top: calc(env(safe-area-inset-top) + 58px);
+  }
+
+  .header-mode-btn,
+  .header-action-btn {
+    min-height: 42px;
+  }
+
+  .header-action-btn {
+    width: 42px;
+    min-width: 42px;
+  }
+}
+
+:host {
+  ion-tab-bar {
+    --background: rgba(255, 255, 255, 0.84);
+    --border: 0;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(env(safe-area-inset-bottom) + 8px);
+    z-index: 9999;
+    height: 62px;
+    border-radius: 22px;
+    padding: 6px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 14px 28px rgba(34, 66, 120, 0.2), inset 0 0 0 1px rgba(173, 198, 231, 0.48);
+  }
+
+  ion-tab-button {
+    --color: #5f7faa;
+    --color-selected: #ffffff;
+    border-radius: 16px;
+    min-height: 48px;
+    transition: transform 0.2s ease;
+  }
+
+  ion-tab-button ion-icon {
+    font-size: 1.25rem;
+  }
+
+  ion-tab-button.mode-switch-tab .mode-switch-icon {
+    background: rgba(168, 176, 189, 0.16);
+    border: 1px solid rgba(168, 176, 189, 0.24);
+    border-radius: 15px;
+    padding: 8px;
+  }
+
+  ion-tab-button.tab-selected {
+    background: linear-gradient(180deg, #52b8cf 0%, #39a7c0 100%);
+    box-shadow: 0 8px 14px rgba(57, 167, 192, 0.32);
+    transform: translateY(-1px);
+  }
+
+  ion-tab-button.tab-selected ion-icon {
+    color: #ffffff;
+  }
+
+  ion-tab-bar.taxi-mode ion-tab-button.tab-selected {
+    background: linear-gradient(180deg, #ffd95a 0%, #f4c93f 100%);
+    box-shadow: 0 8px 14px rgba(244, 201, 63, 0.35);
+  }
+
+  ion-tab-bar.taxi-mode ion-tab-button.tab-selected ion-icon {
+    color: #3f3200;
+  }
+
+  ion-tab-bar.tow-mode ion-tab-button.tab-selected {
+    background: linear-gradient(180deg, #e66767 0%, #cc3f3f 100%);
+    box-shadow: 0 8px 14px rgba(204, 63, 63, 0.34);
+  }
+
+  ion-tab-bar.tow-mode ion-tab-button.tab-selected ion-icon {
+    color: #ffffff;
+  }
+}
+
+@media (max-width: 420px) {
+  .customer-toolbar {
+    padding: calc(env(safe-area-inset-top) + 1px) 10px 5px;
+  }
+
+  .header-mode-btn {
+    --padding-start: 14px;
+    --padding-end: 14px;
+    min-height: 42px;
+    font-size: 0.86rem;
+  }
+
+  .header-action-btn {
+    width: 42px;
+    min-width: 42px;
+    min-height: 42px;
+  }
+
+  ion-tabs.customer-tabs.with-customer-header {
+    padding-top: calc(env(safe-area-inset-top) + 60px);
+  }
+}
+
+@keyframes headerUnreadPop {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 10px rgba(46, 186, 99, 0.42);
+  }
+
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 8px 16px rgba(46, 186, 99, 0.5);
+  }
+}

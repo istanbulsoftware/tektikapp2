@@ -1,0 +1,34 @@
+<ion-content [fullscreen]="true" [scrollY]="false" class="mode-page">
+  <div class="map-layer">
+    <div #mapRef class="map-canvas"></div>
+    <div class="map-overlay"></div>
+  </div>
+
+  <div class="mode-shell">
+    <section class="brand-strip">
+      <div class="brand-hero">
+        <span class="brand-glow brand-glow-left"></span>
+        <span class="brand-glow brand-glow-right"></span>
+        <img *ngIf="brandLogoUrl" [src]="brandLogoUrl" alt="Website logosu" class="brand-logo" />
+        <div *ngIf="!brandLogoUrl" class="brand-logo fallback">TekTik</div>
+      </div>
+    </section>
+
+    <section class="mode-bottom-sheet">
+      <div class="mode-actions">
+        <button
+          type="button"
+          class="mode-action"
+          *ngFor="let card of modeCards"
+          [class.mode-courier]="card.mode === 'courier'"
+          [class.mode-taxi]="card.mode === 'taxi'"
+          [class.mode-tow]="card.mode === 'tow'"
+          (click)="selectMode(card.mode)">
+          <span class="mode-action-badge">{{ card.badge }}</span>
+          <strong>{{ card.title }}</strong>
+          <small>{{ card.subtitle }}</small>
+        </button>
+      </div>
+    </section>
+  </div>
+</ion-content>

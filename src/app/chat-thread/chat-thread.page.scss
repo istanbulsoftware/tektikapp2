@@ -1,0 +1,172 @@
+:host {
+  --chat-bg: radial-gradient(circle at top, #f7f4ff 0%, #f3f7ff 48%, #eef3ff 100%);
+}
+
+.thread-header {
+  backdrop-filter: blur(10px);
+}
+
+.thread-toolbar {
+  --background: rgba(247, 250, 255, 0.9);
+  --border-width: 0;
+  --min-height: 72px;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid rgba(214, 224, 241, 0.95);
+}
+
+.thread-content {
+  --background: var(--chat-bg);
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --padding-top: 6px;
+  --padding-bottom: 8px;
+}
+
+.pane-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px 12px;
+}
+
+.back-btn {
+  --color: #355487;
+  --background: transparent;
+  --background-hover: transparent;
+  --background-activated: transparent;
+  --border-radius: 12px;
+  --padding-start: 0;
+  --padding-end: 0;
+  min-width: 36px;
+  min-height: 36px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.pane-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.avatar-wrap { position: relative; flex: 0 0 auto; }
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #74d1df 0%, #598fd3 100%);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.presence-dot {
+  position: absolute;
+  right: 1px;
+  bottom: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #49d47c 0%, #2ab25f 100%);
+  border: 2px solid #ffffff;
+}
+
+.presence-dot.typing { background: linear-gradient(180deg, #ffbf57 0%, #f09432 100%); }
+
+.title-copy { min-width: 0; }
+
+.pane-title strong {
+  color: #27344a;
+  font-size: 1.04rem;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pane-title small { color: #7387a7; font-size: 0.79rem; font-weight: 700; }
+
+.messages {
+  height: 100%;
+  overflow: auto;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  background:
+    radial-gradient(circle at top right, rgba(198, 221, 255, 0.18) 0%, rgba(198, 221, 255, 0) 32%),
+    linear-gradient(180deg, #fcfdff 0%, #f7f9ff 100%);
+}
+
+.older-state { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; padding-top: 2px; }
+.older-state span {
+  border: 1px solid rgba(207, 217, 238, 0.95);
+  background: rgba(255, 255, 255, 0.94);
+  color: #58709e;
+  font-weight: 700;
+  font-size: 0.74rem;
+  border-radius: 999px;
+  padding: 7px 12px;
+}
+
+.date-separator { display: flex; justify-content: center; margin: 6px 0 2px; }
+.date-separator span { background: #eef2fb; color: #6b7fa5; font-size: 0.74rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+
+.msg {
+  max-width: 85%;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7fd 100%);
+  border: 1px solid #e3eaf6;
+  border-radius: 18px 18px 18px 8px;
+  padding: 12px 14px;
+}
+
+.msg.own {
+  margin-left: auto;
+  background: linear-gradient(135deg, #efd8fb 0%, #e5c4f8 100%);
+  border-color: #dfb2f3;
+  border-radius: 18px 18px 8px 18px;
+}
+
+.msg p { margin: 0; color: #22344f; font-size: 1rem; line-height: 1.42; }
+.meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 5px; color: #7289b2; font-size: 0.7rem; }
+.status { display: inline-flex; align-items: center; gap: 3px; color: #647cad; font-weight: 700; }
+
+.thread-footer {
+  --background: #fff;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px calc(10px + var(--keyboard-offset, 0px));
+  background: #fff;
+  border-top: 1px solid #edf1fa;
+}
+
+.composer ion-input {
+  --background: #f5f6fa;
+  --border-radius: 999px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  min-height: 46px;
+}
+
+.send-btn {
+  --background: linear-gradient(135deg, #7f34a7 0%, #6f2f95 100%);
+  --border-radius: 999px;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (max-width: 420px) {
+  .pane-head { padding: 8px 4px 10px; }
+}

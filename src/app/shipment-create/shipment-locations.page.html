@@ -1,0 +1,126 @@
+﻿<ion-header class="locations-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="goBack()">
+        <ion-icon slot="icon-only" name="chevron-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="locations-content">
+  <div class="locations-screen">
+    <section class="locations-section">
+      <div class="section-head">
+        <h2>Cikis Noktasi</h2>
+      </div>
+
+      <button type="button" class="location-entry primary" (click)="openPickupModal()">
+        <span class="entry-icon">
+          <ion-icon name="navigate-outline"></ion-icon>
+        </span>
+        <span class="entry-copy">
+          <strong>{{ pickupAddress.address ? 'Cikis adresi secildi' : 'Cikis adresi ekleyin' }}</strong>
+          <small>{{ pickupAddress.address || 'Sokak, cadde, mahalle ya da site/plaza bilgisi' }}</small>
+        </span>
+        <ion-icon name="chevron-forward-outline" class="entry-arrow"></ion-icon>
+      </button>
+
+      <article class="reachable-card" *ngIf="pickupAddress.address">
+        <ion-icon name="people-outline"></ion-icon>
+        <div>
+          <strong>Ulasilabilir kurye</strong>
+          <small *ngIf="isCheckingReachableCarriers">Hesaplaniyor...</small>
+          <small *ngIf="!isCheckingReachableCarriers && reachableCarrierCount !== null">
+            {{ previewRadiusKm || '-' }} km içinde <b>{{ reachableCarrierCount }}</b> kurye var.
+          </small>
+          <small *ngIf="!isCheckingReachableCarriers && reachableCarrierCount === null">
+            Kurye sayisi su an alinmiyor.
+          </small>
+        </div>
+      </article>
+
+      <article class="nearby-couriers" *ngIf="nearbyCarriers.length > 0">
+        <div class="nearby-head">
+          <strong>Uygun Kuryeler</strong>
+          <small>Ad, plaka, uzaklik</small>
+        </div>
+        <div class="nearby-list">
+          <div class="nearby-item" *ngFor="let carrier of nearbyCarriers">
+            <div class="nearby-main">
+              <strong>{{ carrier.fullName }}</strong>
+              <small>Plaka: {{ carrier.vehiclePlate }}</small>
+            </div>
+            <span class="nearby-distance">{{ carrier.distanceKm | number: '1.1-1' }} km</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="locations-section">
+      <div class="section-head">
+        <h2>Teslimat Noktalari</h2>
+        <div class="section-actions">
+          <ion-button size="small" fill="clear" (click)="toggleReorderMode()">
+            {{ isReorderMode ? 'Siralamayi Tamamla' : 'Sirala' }}
+          </ion-button>
+          <ion-button size="small" class="add-point-btn" (click)="addDeliveryAddress()">
+            <ion-icon slot="start" name="add-outline"></ion-icon>
+            Ekle
+          </ion-button>
+        </div>
+      </div>
+
+      <article class="reorder-notice" *ngIf="isReorderMode">
+        <ion-icon name="swap-vertical-outline"></ion-icon>
+        <div>
+          <strong>Siralama modu acik</strong>
+          <p>Her teslimat kartindaki tasima butonlariyla ilgili konumu yukari veya asagi alin.</p>
+        </div>
+      </article>
+
+      <div class="delivery-list">
+        <article class="delivery-row" *ngFor="let delivery of deliveryAddresses; let i = index">
+          <button type="button" class="location-entry" (click)="openDeliveryModal(i)">
+            <div class="entry-main">
+              <span class="entry-badge">{{ i + 1 }}</span>
+              <span class="entry-copy">
+                <strong>{{ delivery.address ? 'Teslimat noktasi secildi' : 'Teslimat adresi ekleyin' }}</strong>
+                <small>{{ delivery.address || 'Sokak, cadde, mahalle ya da site/plaza bilgisi' }}</small>
+              </span>
+            </div>
+            <div class="entry-actions">
+              <ion-button
+                *ngIf="deliveryAddresses.length > 1"
+                class="delivery-remove-btn"
+                size="small"
+                fill="clear"
+                color="medium"
+                (click)="$event.stopPropagation(); removeDeliveryAddress(i)">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+              </ion-button>
+              <ion-icon name="chevron-forward-outline" class="entry-arrow"></ion-icon>
+            </div>
+          </button>
+
+          <div class="delivery-tools" *ngIf="isReorderMode">
+            <span class="delivery-tools-label">{{ i + 1 }}. teslimat</span>
+            <ion-button size="small" fill="clear" [disabled]="i === 0" (click)="moveDeliveryAddress(i, 'up')">
+              <ion-icon slot="start" name="chevron-up-outline"></ion-icon>
+              Yukari
+            </ion-button>
+            <ion-button size="small" fill="clear" [disabled]="i === deliveryAddresses.length - 1" (click)="moveDeliveryAddress(i, 'down')">
+              <ion-icon slot="start" name="chevron-down-outline"></ion-icon>
+              Asagi
+            </ion-button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</ion-content>
+
+<div class="locations-bottom-dock">
+  <ion-button expand="block" class="save-route-btn" (click)="saveAndClose()">Konumlari Kaydet</ion-button>
+</div>
+

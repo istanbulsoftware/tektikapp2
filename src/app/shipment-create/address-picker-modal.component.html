@@ -1,0 +1,155 @@
+﻿<ion-header class="picker-header">
+  <ion-toolbar>
+    <ion-title>{{ title }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()">Kapat</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="picker-content">
+  <div class="picker-body">
+    <section class="search-hero">
+      <div class="search-hero-copy">
+        <span class="search-kicker">Google destekli adres secimi</span>
+        <h3>Adres Ara</h3>
+        <p>Kayitli adreslerinden sec veya yeni bir konumu hızlı sekilde bul.</p>
+      </div>
+
+      <div class="search-panel">
+        <div class="search-row">
+          <ion-icon name="search-outline"></ion-icon>
+          <input
+            #searchInput
+            class="maps-search-input"
+            type="text"
+            [(ngModel)]="searchText"
+            (input)="onSearchInput($any($event.target).value)"
+            placeholder="Mahalle, sokak, bina ya da site ara" />
+          <div class="search-spinner" *ngIf="loadingMaps || searchLoading"></div>
+        </div>
+
+        <ion-note class="maps-note" *ngIf="loadingMaps">Harita servisi hazirlaniyor...</ion-note>
+        <div class="city-limit-alert" *ngIf="cityError">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          <div>
+            <strong>Sadece Istanbul ve Bursa</strong>
+            <small>{{ cityError }}</small>
+          </div>
+        </div>
+
+        <div class="search-results-card" *ngIf="predictions.length && !showDetailsForm">
+          <div class="section-head">
+            <strong>Adres Sonuclari</strong>
+            <small>Google Places</small>
+          </div>
+          <button
+            type="button"
+            class="search-result-item"
+            *ngFor="let item of predictions"
+            (click)="selectPrediction(item)">
+            <ion-icon name="location-outline"></ion-icon>
+            <div>
+              <strong>{{ item.mainText }}</strong>
+              <small>{{ item.secondaryText }}</small>
+            </div>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="manual-address-btn"
+          *ngIf="searchText.trim() && !predictions.length && !searchLoading && !showDetailsForm"
+          (click)="tryUseTypedAddress()">
+          <ion-icon name="create-outline"></ion-icon>
+          <span>Bu adrese manuel detay ekle</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="saved-addresses" *ngIf="showSavedAddressesSection">
+      <div class="section-head">
+        <strong>Adreslerim</strong>
+        <small>{{ filteredSavedAddresses.length }} kayit</small>
+      </div>
+
+      <div class="saved-skeletons" *ngIf="addressBookLoading">
+        <div class="saved-skeleton" *ngFor="let item of [1, 2, 3]"></div>
+      </div>
+
+      <ng-container *ngIf="!addressBookLoading">
+        <button
+          type="button"
+          class="saved-item"
+          *ngFor="let saved of filteredSavedAddresses"
+          (click)="selectSavedAddress(saved)">
+          <ion-icon name="location-outline"></ion-icon>
+          <div>
+            <strong>{{ saved.personName || 'Kayitli Adres' }}</strong>
+            <small>{{ saved.address }}</small>
+          </div>
+        </button>
+
+        <div class="empty-state" *ngIf="filteredSavedAddresses.length === 0">
+          <ion-icon name="bookmark-outline"></ion-icon>
+          <strong>Kayitli adres bulunamadi</strong>
+          <small>Yeni bir adres aratip detaylarini girerek devam edebilirsin.</small>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="new-address-form" *ngIf="showDetailsForm">
+      <div class="form-header">
+        <div>
+          <span class="form-kicker">Teslimat Detayi</span>
+          <strong>Adres Detaylari</strong>
+        </div>
+        <small>Kurye teslimati için gerekli alanlari doldur</small>
+      </div>
+
+      <ion-item lines="none" class="picker-field">
+        <ion-input
+          placeholder="Adres Adi"
+          [(ngModel)]="model.personName">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="picker-field">
+        <ion-input
+          type="tel"
+          placeholder="Telefon"
+          [(ngModel)]="model.phone">
+        </ion-input>
+      </ion-item>
+
+      <div class="triple-grid">
+        <ion-item lines="none" class="picker-field">
+          <ion-input placeholder="Apartman No" [(ngModel)]="model.apartmentNo"></ion-input>
+        </ion-item>
+        <ion-item lines="none" class="picker-field">
+          <ion-input placeholder="Kat" [(ngModel)]="model.floorNo"></ion-input>
+        </ion-item>
+        <ion-item lines="none" class="picker-field">
+          <ion-input placeholder="Daire No" [(ngModel)]="model.flatNo"></ion-input>
+        </ion-item>
+      </div>
+
+      <ion-item lines="none" class="picker-field textarea-field">
+        <ion-textarea
+          rows="3"
+          autoGrow="true"
+          placeholder="Kisa not"
+          [(ngModel)]="model.note">
+        </ion-textarea>
+      </ion-item>
+    </div>
+  </div>
+</ion-content>
+
+<div class="picker-actions" *ngIf="showDetailsForm">
+  <button type="button" class="secondary-link-btn" (click)="showDetailsForm = false">
+    Listeye Don
+  </button>
+  <ion-button expand="block" class="save-btn" (click)="save()">Devam Et</ion-button>
+</div>
+

@@ -1,0 +1,330 @@
+﻿:host { display: block; }
+
+.account-header ion-toolbar {
+  --background: rgba(246, 250, 255, 0.92);
+  --border-color: rgba(189, 208, 237, 0.55);
+  --min-height: 62px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 22px rgba(48, 83, 146, 0.1);
+}
+
+.account-header ion-title {
+  color: #173d74;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.page-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+}
+
+.hero {
+  border-radius: 18px;
+  padding: 14px;
+  background: linear-gradient(140deg, rgba(255,255,255,.97) 0%, rgba(232,243,255,.92) 100%);
+  box-shadow: 0 12px 24px rgba(38, 79, 147, 0.14);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.avatar-box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(243,248,255,.92) 100%);
+  box-shadow: inset 0 0 0 1px rgba(190, 210, 240, 0.78);
+}
+
+.avatar-shell {
+  appearance: none;
+  border: 0;
+  width: 96px;
+  height: 96px;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,255,255,.98) 0%, rgba(222, 235, 255, .98) 100%);
+  box-shadow:
+    0 12px 26px rgba(59, 94, 160, 0.16),
+    inset 0 0 0 1px rgba(182, 204, 238, 0.9);
+}
+
+.avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+  background: #fff;
+}
+
+.avatar-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.avatar-box strong {
+  color: #163c73;
+  font-size: 1.14rem;
+  line-height: 1.15;
+}
+
+.avatar-box small {
+  color: #5f7faa;
+  font-size: .88rem;
+  word-break: break-word;
+}
+
+.account-role-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(229, 239, 255, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(187, 207, 240, 0.88);
+  color: #31578b;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stats div {
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+  background: rgba(255,255,255,.9);
+  box-shadow: inset 0 0 0 1px rgba(183, 205, 240, 0.75);
+}
+
+.stats b {
+  display: block;
+  color: #194176;
+}
+
+.stats span {
+  color: #5f7faa;
+  font-size: .78rem;
+}
+
+.stats div.accent {
+  background: linear-gradient(135deg, #22396f 0%, #3a61d0 100%);
+  box-shadow: none;
+}
+
+.stats div.accent b,
+.stats div.accent span {
+  color: #fff;
+}
+
+.panel {
+  border-radius: 16px;
+  padding: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(238,248,255,.92) 100%);
+  box-shadow: 0 10px 18px rgba(49, 87, 152, 0.12);
+}
+
+.panel h2 {
+  margin: 2px 4px 10px;
+  color: #153d74;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.item {
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: rgba(255,255,255,.88);
+  box-shadow: inset 0 0 0 1px rgba(183, 205, 240, 0.72);
+  display: grid;
+  grid-template-columns: 24px 1fr 18px;
+  gap: 10px;
+  align-items: center;
+}
+
+.item:last-child {
+  margin-bottom: 0;
+}
+
+.item ion-icon:first-child {
+  color: #2f75cb;
+  font-size: 1.1rem;
+}
+
+.item ion-icon:last-child {
+  color: #6e8ab2;
+}
+
+.item strong {
+  color: #1d457d;
+  font-size: .94rem;
+}
+
+.item small {
+  display: block;
+  color: #6682aa;
+  font-size: .8rem;
+  line-height: 1.25;
+}
+
+.last {
+  margin-bottom: 8px;
+}
+
+.account-actions-panel {
+  margin-bottom: 0;
+}
+
+.account-action-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.logout-btn {
+  --border-radius: 16px;
+  --background: linear-gradient(135deg, #3557d5 0%, #6d87ff 100%);
+  min-height: 52px;
+  font-weight: 700;
+  box-shadow: 0 14px 28px rgba(53, 87, 213, 0.22);
+}
+
+.danger-action {
+  border: 0;
+  width: 100%;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,243,243,.96) 100%);
+  box-shadow: inset 0 0 0 1px rgba(240, 199, 199, 0.85);
+  display: grid;
+  grid-template-columns: 22px 1fr 18px;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+}
+
+.danger-action ion-icon:first-child {
+  color: #b34848;
+  font-size: 1.1rem;
+}
+
+.danger-action ion-icon:last-child {
+  color: #c78d8d;
+}
+
+.danger-action strong {
+  display: block;
+  color: #8a2f2f;
+  font-size: .94rem;
+}
+
+.danger-action small {
+  display: block;
+  color: #b16b6b;
+  font-size: .8rem;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.item-compact small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.route-item {
+  grid-template-columns: 24px 1fr auto;
+}
+
+.route-item small + small {
+  margin-top: 2px;
+}
+
+.carrier-application-panel {
+  background: linear-gradient(180deg, rgba(255,255,255,.97) 0%, rgba(233,245,255,.93) 100%);
+}
+
+.carrier-status-inline {
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, rgba(41, 82, 155, 0.96) 0%, rgba(87, 132, 228, 0.92) 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  gap: 12px;
+  align-items: center;
+}
+
+.carrier-status-inline strong,
+.carrier-status-inline small,
+.carrier-status-inline ion-icon {
+  color: #fff;
+}
+
+.carrier-status-inline small {
+  display: block;
+  margin-top: 4px;
+  opacity: 0.84;
+}
+
+.carrier-apply-item {
+  background: linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(245,249,255,.9) 100%);
+}
+
+@media (max-width: 720px) {
+  .stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .stats div {
+    padding: 8px 6px;
+  }
+
+  .stats b {
+    font-size: .96rem;
+  }
+
+  .stats span {
+    font-size: .68rem;
+  }
+
+  .avatar-box {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .avatar-meta {
+    align-items: center;
+  }
+}
+
+

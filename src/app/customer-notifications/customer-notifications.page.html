@@ -1,0 +1,42 @@
+﻿<ion-content [fullscreen]="true" class="app-form-content">
+  <div class="app-form-screen page-shell">
+    <section class="summary-strip">
+      <div class="summary-copy">
+        <small class="eyebrow">Bildirimler</small>
+        <strong>Son operasyon guncellemeleri</strong>
+      </div>
+      <span class="summary-pill">{{ recentCount }} kayit</span>
+    </section>
+
+    <section class="app-section-block list">
+      <div class="section-head">
+        <strong>Bildirim akisi</strong>
+        <small *ngIf="items.length">{{ items.length }} kayit</small>
+      </div>
+
+      <article class="notification-card" *ngFor="let item of items; trackBy: trackById" [routerLink]="[item.route]" [queryParams]="item.queryParams">
+        <div class="card-head">
+          <div class="head-left">
+            <span class="mode-chip" [class.taxi]="item.mode === 'taxi'" [class.tow]="item.mode === 'tow'">{{ item.modeLabel }}</span>
+            <span class="state-chip" [class.success]="item.stateTone === 'success'" [class.warning]="item.stateTone === 'warning'">{{ item.stateLabel }}</span>
+          </div>
+          <small>{{ item.time | date: 'dd.MM HH:mm' }}</small>
+        </div>
+        <div class="card-body">
+          <strong>{{ item.title }}</strong>
+          <p>{{ item.body }}</p>
+        </div>
+        <div class="card-foot">
+          <span>Detaya git</span>
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        </div>
+      </article>
+
+      <article class="empty-card" *ngIf="!items.length && !isLoading">
+        <strong>Henüz bildirim yok</strong>
+        <p>Operasyonlariniz guncellendikce bu alanda kurye, taksi ve cekici bildirimleri listelenecek.</p>
+      </article>
+    </section>
+  </div>
+</ion-content>
+

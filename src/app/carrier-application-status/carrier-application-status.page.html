@@ -1,0 +1,36 @@
+<ion-content [fullscreen]="true" class="app-form-content">
+  <div class="app-form-screen carrier-status-screen">
+    <section class="status-card app-section-block">
+      <div class="status-icon">
+        <ion-icon [name]="latestCarrierApplication?.status === 'rejected' ? 'close-circle-outline' : 'hourglass-outline'"></ion-icon>
+      </div>
+      <h1>{{ title }}</h1>
+      <p>{{ body }}</p>
+
+      <div class="status-meta" *ngIf="latestCarrierApplication">
+        <div>
+          <span>Basvuru Tipi</span>
+          <strong>{{ latestCarrierApplication.roleLabel }}</strong>
+        </div>
+        <div>
+          <span>Durum</span>
+          <strong>{{ latestCarrierApplication.status === 'pending' ? 'Onay Bekliyor' : latestCarrierApplication.status === 'approved' ? 'Onaylandi' : 'Reddedildi' }}</strong>
+        </div>
+        <div>
+          <span>Tarih</span>
+          <strong>{{ latestCarrierApplication.createdAt | date:'dd.MM.yyyy HH:mm' }}</strong>
+        </div>
+      </div>
+
+      <div class="review-note" *ngIf="latestCarrierApplication?.reviewNote">
+        <span>Inceleme Notu</span>
+        <strong>{{ latestCarrierApplication?.reviewNote }}</strong>
+      </div>
+
+      <div class="status-actions">
+        <ion-button expand="block" class="app-primary-btn" routerLink="/mode-select">Mode Don</ion-button>
+        <ion-button expand="block" fill="outline" routerLink="/tabs/account">Hesabimdan Takip Et</ion-button>
+      </div>
+    </section>
+  </div>
+</ion-content>

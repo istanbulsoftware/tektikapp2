@@ -1,0 +1,48 @@
+<ion-content [fullscreen]="true" class="app-form-content login-content">
+  <div class="app-form-screen login-screen">
+    <div class="app-soft-glow app-soft-glow-top"></div>
+    <div class="app-soft-glow app-soft-glow-bottom"></div>
+
+    <header class="top-row">
+      <img class="brand-logo" src="assets/logo.png" alt="Kurye logo" />
+    </header>
+
+    <section class="title-block">
+      <h1>Hos Geldin</h1>
+      <p>Hesabina giris yaparak teslimatlarini yonet.</p>
+    </section>
+
+    <section class="login-card">
+      <label class="field-label" for="email">E-posta</label>
+      <ion-item lines="none" class="field-item">
+        <ion-input
+          id="email"
+          type="email"
+          placeholder="ornek@mail.com"
+          autocomplete="email"
+          [(ngModel)]="email">
+        </ion-input>
+      </ion-item>
+
+      <label class="field-label" for="password">Sifre</label>
+      <ion-item lines="none" class="field-item">
+        <ion-input
+          id="password"
+          type="password"
+          placeholder="********"
+          autocomplete="current-password"
+          [(ngModel)]="password">
+        </ion-input>
+      </ion-item>
+
+      <div class="helpers">
+        <a class="helper-link" href="#">Sifremi Unuttum</a>
+      </div>
+
+      <ion-button expand="block" class="btn-login" (click)="login()" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Giris Yapiliyor...' : 'Giris Yap' }}
+      </ion-button>
+      <ion-button expand="block" fill="clear" class="btn-register" routerLink="/register-type">Hesap Olustur</ion-button>
+    </section>
+  </div>
+</ion-content>

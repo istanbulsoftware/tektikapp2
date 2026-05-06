@@ -1,0 +1,80 @@
+﻿<ion-header translucent="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Taşıyıcı Ayarlari</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="app-form-content">
+  <div class="app-form-screen">
+    <section class="app-section-block settings-wrap">
+      <div class="settings-summary-card">
+        <div>
+          <p class="settings-kicker">AKTIF CALISMA MODU</p>
+          <h2>{{ currentModeLabel }}</h2>
+        </div>
+        <ion-chip color="primary" mode="ios">
+          <ion-label>{{ availabilityLabel }}</ion-label>
+        </ion-chip>
+      </div>
+
+      <div class="status-actions">
+        <ion-button
+          expand="block"
+          [fill]="availabilityStatus === 'available' ? 'solid' : 'outline'"
+          color="success"
+          [disabled]="isSaving"
+          (click)="updateAvailability('available')"
+        >
+          Müsait
+        </ion-button>
+        <ion-button
+          expand="block"
+          [fill]="availabilityStatus === 'busy' ? 'solid' : 'outline'"
+          color="warning"
+          [disabled]="isSaving"
+          (click)="updateAvailability('busy')"
+        >
+          Mesgul
+        </ion-button>
+        <ion-button
+          expand="block"
+          [fill]="availabilityStatus === 'offline' ? 'solid' : 'outline'"
+          color="medium"
+          [disabled]="isSaving"
+          (click)="updateAvailability('offline')"
+        >
+          Çevrimdışı
+        </ion-button>
+      </div>
+
+      <ion-item lines="none">
+        <ion-label>
+          <h3>Push Bildirimleri</h3>
+          <p>{{ presence?.pushToken ? 'Cihaz push kaydi alindi.' : 'Push token henüz alinmadi.' }}</p>
+        </ion-label>
+        <ion-badge slot="end" [color]="presence?.pushToken ? 'success' : 'medium'">
+          {{ presence?.pushToken ? 'Hazir' : 'Bekliyor' }}
+        </ion-badge>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label>
+          <h3>Canli Konum</h3>
+          <p *ngIf="presence?.liveLocation; else noLocation">
+            Son guncelleme: {{ presence?.liveLocation?.updatedAt | date:'dd.MM.yyyy HH:mm' }}
+          </p>
+          <ng-template #noLocation>
+            <p>Konum bilgisi henüz gönderilmedi.</p>
+          </ng-template>
+        </ion-label>
+        <ion-button slot="end" fill="outline" [disabled]="isSaving || isLoading" (click)="refreshLocation()">
+          Konumu Guncelle
+        </ion-button>
+      </ion-item>
+    </section>
+  </div>
+</ion-content>
+

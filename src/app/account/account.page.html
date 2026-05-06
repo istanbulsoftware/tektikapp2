@@ -1,0 +1,161 @@
+﻿<div class="ion-page">
+  <ion-header class="account-header">
+    <ion-toolbar>
+      <ion-title>Hesabim</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true" class="app-form-content">
+    <div class="app-form-screen page-shell">
+      <div class="app-soft-glow app-soft-glow-top"></div>
+      <div class="app-soft-glow app-soft-glow-bottom"></div>
+
+      <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+      <section class="hero app-section-block">
+        <div class="avatar-box">
+          <button type="button" class="avatar-shell" (click)="avatarInput.click()" aria-label="Profil fotografini degistir">
+            <img [src]="avatarUrl" alt="profil" />
+          </button>
+        <div class="avatar-meta">
+          <strong>{{ fullName }}</strong>
+          <small>{{ email }}</small>
+          <span class="account-role-pill">{{ accountRoleLabel }}</span>
+        </div>
+          <input #avatarInput type="file" accept="image/*" hidden (change)="onAvatarSelected($event)" />
+        </div>
+        <div class="hero-info">
+          <div class="stats">
+            <div *ngFor="let stat of statCards" [class.accent]="stat.accent">
+              <b>{{ stat.value }}</b>
+              <span>{{ stat.label }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <section class="panel app-section-block" *ngIf="favoriteAddresses.length">
+      <div class="panel-head">
+        <h2>Favori Adresler</h2>
+        <ion-button fill="clear" size="small" routerLink="/account/addresses">Tumunu Gor</ion-button>
+      </div>
+      <article class="item item-compact" *ngFor="let item of favoriteAddresses" routerLink="/account/addresses">
+        <ion-icon name="star-outline"></ion-icon>
+        <div><strong>{{ item.label }}</strong><small>{{ item.addressLine }}</small></div>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </article>
+    </section>
+
+    <section class="panel app-section-block" *ngIf="favoriteRoutes.length">
+      <div class="panel-head">
+        <h2>Sik Kullanilan Rotalar</h2>
+      </div>
+      <article class="item route-item" *ngFor="let item of favoriteRoutes" (click)="useFavoriteRoute(item)">
+        <ion-icon [name]="item.mode === 'courier' ? 'navigate-outline' : item.mode === 'taxi' ? 'car-outline' : 'construct-outline'"></ion-icon>
+        <div>
+          <strong>{{ item.originLabel }} -> {{ item.destinationLabel }}</strong>
+          <small>{{ item.originAddressLine }}</small>
+          <small>{{ item.destinationAddressLine }}</small>
+          <small>{{ item.useCount }} kez kullanildi</small>
+        </div>
+        <ion-button fill="clear" size="small" color="danger" (click)="deleteFavoriteRoute(item, $event)">
+          Kaldir
+        </ion-button>
+      </article>
+    </section>
+
+    <section class="panel app-section-block carrier-application-panel" *ngIf="showCarrierApplicationPanel">
+      <div class="panel-head">
+        <h2>Taşıyıcı Basvurusu</h2>
+      </div>
+
+      <article class="carrier-status-inline" *ngIf="showCarrierApplicationStatus" routerLink="/carrier-application-status">
+        <div>
+          <strong>{{ latestCarrierApplication?.roleLabel }} basvurunuz alindi</strong>
+          <small>Durum: Onay bekliyor</small>
+        </div>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </article>
+
+      <article class="item carrier-apply-item" *ngFor="let item of carrierApplyCards" [routerLink]="item.route">
+        <ion-icon name="briefcase-outline"></ion-icon>
+        <div><strong>{{ item.title }}</strong><small>{{ item.subtitle }}</small></div>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </article>
+    </section>
+
+    <section class="panel app-section-block" *ngIf="profileItems.length">
+      <h2>Profilim</h2>
+      <article class="item" *ngFor="let item of profileItems" [routerLink]="item.route || null">
+        <ion-icon [name]="item.icon"></ion-icon>
+        <div><strong>{{ item.title }}</strong><small>{{ item.subtitle }}</small></div>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </article>
+    </section>
+
+    <section class="panel app-section-block" *ngIf="campaignItems.length">
+      <h2>Ödeme ve Avantajlar</h2>
+      <article class="item" *ngFor="let item of campaignItems" [routerLink]="item.route || null">
+        <ion-icon [name]="item.icon"></ion-icon>
+        <div><strong>{{ item.title }}</strong><small>{{ item.subtitle }}</small></div>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </article>
+    </section>
+
+    <section class="panel app-section-block">
+      <h2>Sözleşmeler</h2>
+      <article class="item" *ngFor="let item of contractItems" [routerLink]="item.route || null">
+        <ion-icon [name]="item.icon"></ion-icon>
+        <div><strong>{{ item.title }}</strong><small>{{ item.subtitle }}</small></div>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </article>
+    </section>
+
+    <section class="panel app-section-block" *ngIf="supportItems.length">
+      <h2>Destek</h2>
+      <article class="item" *ngFor="let item of supportItems" [routerLink]="item.route || null">
+        <ion-icon [name]="item.icon"></ion-icon>
+        <div><strong>{{ item.title }}</strong><small>{{ item.subtitle }}</small></div>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </article>
+    </section>
+
+    <section class="panel app-section-block" *ngIf="trainingItems.length">
+      <h2>Egitim</h2>
+      <article class="item" *ngFor="let item of trainingItems">
+        <ion-icon [name]="item.icon"></ion-icon>
+        <div><strong>{{ item.title }}</strong><small>{{ item.subtitle }}</small></div>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </article>
+    </section>
+
+    <section class="panel app-section-block last" *ngIf="appItems.length">
+      <h2>Uygulama</h2>
+      <article class="item" *ngFor="let item of appItems" [routerLink]="item.route || null">
+        <ion-icon [name]="item.icon"></ion-icon>
+        <div><strong>{{ item.title }}</strong><small>{{ item.subtitle }}</small></div>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </article>
+    </section>
+
+      <section class="panel app-section-block account-actions-panel">
+        <h2>Hesap İşlemleri</h2>
+        <div class="account-action-stack">
+          <ion-button class="logout-btn" expand="block" (click)="logout()">
+            <ion-icon slot="start" name="log-out-outline"></ion-icon>
+            Cikis Yap
+          </ion-button>
+          <button type="button" class="danger-action" (click)="requestAccountDeletion()">
+            <ion-icon name="trash-outline"></ion-icon>
+            <div>
+              <strong>Hesabimi Sil</strong>
+              <small>Bu surumde once bilgilendirme yapilir, sonra guvenli cikis uygulanir.</small>
+            </div>
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </button>
+        </div>
+      </section>
+    </div>
+  </ion-content>
+</div>
+

@@ -1,0 +1,36 @@
+﻿<div class="ion-page">
+  <ion-header class="shipment-track-header">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button fill="clear" class="app-back-btn" [routerLink]="['/shipment-detail']" [queryParams]="{ id: shipmentId }">
+          <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      <ion-title>Gönderi Harita Takip</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true" class="app-form-content">
+    <div class="app-form-screen page-shell">
+      <div class="app-soft-glow app-soft-glow-top"></div>
+      <div class="app-soft-glow app-soft-glow-bottom"></div>
+
+      <section class="map-box app-section-block">
+        <div #mapRef class="live-map" [class.is-empty]="!canRenderMap"></div>
+        <div class="map-mode-pill">{{ mapModeLabel }}</div>
+        <div class="eta-pill">Tahmini varis: {{ etaText }}</div>
+      </section>
+
+      <section class="status-box app-section-block">
+        <h2 class="app-section-title">Canli Durum</h2>
+        <div class="live-line"><span>Durum</span><strong>{{ liveStatus }}</strong></div>
+        <div class="live-line"><span>Kalan Mesafe</span><strong>{{ liveDistance }}</strong></div>
+        <div class="live-line"><span>Hedef</span><strong>{{ targetAddressText }}</strong></div>
+        <div class="stepper">
+          <div class="step" [class.active]="item.active" *ngFor="let item of stepStates">{{ item.label }}</div>
+        </div>
+      </section>
+    </div>
+  </ion-content>
+</div>
+

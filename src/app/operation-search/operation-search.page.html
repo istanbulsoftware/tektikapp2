@@ -1,0 +1,177 @@
+﻿<ion-header translucent="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ state?.title || 'Arama Durumu' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="search-page">
+  <div class="search-shell" *ngIf="state">
+    <section class="search-map-card">
+      <div #searchMapRef class="search-map"></div>
+      <div class="search-scanline" *ngIf="showSearchingState"></div>
+      <div class="searching-orbit" *ngIf="showSearchingState">
+        <span class="orbit-ring orbit-ring-one"></span>
+        <span class="orbit-ring orbit-ring-two"></span>
+        <span class="orbit-ring orbit-ring-three"></span>
+        <span class="orbit-core">
+          <ion-icon [name]="state.kind === 'shipment' ? 'bicycle-outline' : state.kind === 'taxi' ? 'car-outline' : 'construct-outline'"></ion-icon>
+        </span>
+      </div>
+      <div class="search-floating-badges" *ngIf="showSearchingState">
+        <span>Konum taraniyor</span>
+        <span>Müsaitlik kontrolu</span>
+      </div>
+      <div class="search-result-overlay cancelled" *ngIf="showCancelledState">
+        <div class="result-icon">
+          <ion-icon name="close-circle-outline"></ion-icon>
+        </div>
+        <strong>Iptal edildi</strong>
+        <span>Talebiniz kapatildi.</span>
+      </div>
+      <div class="search-result-overlay unavailable" *ngIf="showUnavailableState">
+        <div class="result-icon">
+          <ion-icon [name]="showPoolSentState ? 'layers-outline' : 'alert-circle-outline'"></ion-icon>
+        </div>
+        <strong>{{ showPoolSentState ? 'Havuza gönderildi' : 'Uygun taşıyıcı bulunamadi' }}</strong>
+        <span>{{ showPoolSentState ? 'Teklif süresi dolan gönderi havuzda bekliyor.' : 'Yeni bir çağrı baslatabilirsiniz.' }}</span>
+      </div>
+      <div class="search-result-overlay failed" *ngIf="showFailedState">
+        <div class="result-icon">
+          <ion-icon name="cloud-offline-outline"></ion-icon>
+        </div>
+        <strong>Baglanti sorunu</strong>
+        <span>Durum bilgisi su an alinamiyor.</span>
+      </div>
+      <div class="map-overlay">
+        <div class="map-chip">
+          <span class="chip-label">Mesafe</span>
+          <strong>{{ distanceText }}</strong>
+        </div>
+        <div class="map-chip">
+          <span class="chip-label">ETA</span>
+          <strong>{{ etaText }}</strong>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="search-status-card"
+      [class.is-unavailable]="showUnavailableState"
+      [class.is-assigned]="showAssignedState"
+      [class.is-cancelled]="showCancelledState"
+      [class.is-failed]="showFailedState"
+    >
+      <div class="intro-compact" *ngIf="introMode">
+        <div class="intro-pill">
+          <span class="intro-dot"></span>
+          <strong>{{ introSecondsLeft }} sn</strong>
+        </div>
+        <h1>{{ statusText }}</h1>
+      </div>
+
+      <ng-container *ngIf="!introMode">
+        <div class="progress-strip">
+          <span class="progress-dot" *ngFor="let item of [0,1,2,3]"></span>
+        </div>
+
+        <div class="status-copy">
+          <span class="status-kicker">{{ state.title }}</span>
+          <h1>{{ statusText }}</h1>
+          <p>{{ subStatusText }}</p>
+        </div>
+
+        <div class="carrier-card" *ngIf="assignedCarrierName">
+          <ion-icon name="person-circle-outline"></ion-icon>
+          <div>
+            <strong>{{ assignedCarrierName }}</strong>
+            <small>Eslesme başarılı, canli takip basliyor.</small>
+          </div>
+        </div>
+
+        <div class="hint-card" *ngIf="showSearchingState">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          <span>{{ currentHint }}</span>
+        </div>
+
+        <div class="offer-trace-card" *ngIf="showSearchingState">
+          <div class="offer-trace-head">
+            <strong>Teklif Akisi</strong>
+            <small>{{ offerTrace.length }} kayit</small>
+          </div>
+          <div class="offer-trace-list" *ngIf="offerTrace.length > 0; else noOfferTraceYet">
+            <div class="offer-trace-item" *ngFor="let offer of offerTrace">
+              <div class="offer-trace-main">
+                <strong>{{ offer.carrierName }}</strong>
+                <small>Sira #{{ (offer.sequence || 0) + 1 }} · +{{ offer.offsetSec || 0 }} sn · {{ offer.distanceKm !== null ? (offer.distanceKm | number: '1.1-1') + ' km' : '-' }} · {{ offer.sentAt | date: 'HH:mm:ss' }}</small>
+              </div>
+              <span class="offer-trace-status" [class.active]="offer.isActive" [class.accepted]="offer.status === 'accepted'" [class.rejected]="offer.status === 'rejected'" [class.expired]="offer.status === 'expired'">
+                {{ offer.status === 'accepted' ? 'Kabul' : offer.status === 'rejected' ? 'Red' : offer.status === 'expired' ? 'Süresi Doldu' : 'Bekliyor' }}
+              </span>
+            </div>
+          </div>
+          <ng-template #noOfferTraceYet>
+            <div class="offer-trace-empty">
+              Teklif kaydi henüz gorunmuyor. Uygun kuryelere teklif gönderildikce burada anlık listelenecek.
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="offer-trace-card" *ngIf="showSearchingState">
+          <div class="offer-trace-head">
+            <strong>Locations Eslesmesi</strong>
+            <small *ngIf="!isLoadingNearby">{{ nearbyRadiusKm | number: '1.0-0' }} km içinde {{ nearbyCarriers.length }} kurye</small>
+            <small *ngIf="isLoadingNearby">Yükleniyor...</small>
+          </div>
+          <div class="offer-trace-list" *ngIf="hasNearbyCarriers; else noNearbyCarrierYet">
+            <div class="offer-trace-item" *ngFor="let carrier of nearbyCarriers">
+              <div class="offer-trace-main">
+                <strong>{{ carrier.fullName }}</strong>
+                <small>Plaka: {{ carrier.vehiclePlate || '-' }} · {{ carrier.distanceKm | number: '1.1-1' }} km</small>
+              </div>
+              <span
+                class="offer-trace-status"
+                [class.active]="offerStatusForCarrier(carrier.fullName) === 'pending'"
+                [class.accepted]="offerStatusForCarrier(carrier.fullName) === 'accepted'"
+                [class.rejected]="offerStatusForCarrier(carrier.fullName) === 'rejected'"
+                [class.expired]="offerStatusForCarrier(carrier.fullName) === 'expired'"
+              >
+                {{ offerStatusLabelForCarrier(carrier.fullName) }}
+              </span>
+            </div>
+          </div>
+          <ng-template #noNearbyCarrierYet>
+            <div class="offer-trace-empty">
+              Locations sorgusunda uygun kurye bulunamadi ya da veri henüz gelmedi.
+            </div>
+          </ng-template>
+        </div>
+
+      </ng-container>
+
+      <div class="action-grid" *ngIf="showUnavailableState">
+        <ion-button fill="outline" class="secondary-btn" (click)="goBack()">Geri Don</ion-button>
+        <ion-button class="primary-btn" (click)="startNewRequest()">Tekrar Dene</ion-button>
+      </div>
+
+      <div class="action-grid" *ngIf="showCancelledState">
+        <ion-button fill="outline" class="secondary-btn" (click)="goModeSelect()">Mode Don</ion-button>
+        <ion-button class="primary-btn" (click)="startNewRequest()">Yeni Çağrı</ion-button>
+      </div>
+
+      <div class="action-grid" *ngIf="showFailedState">
+        <ion-button fill="outline" class="secondary-btn" (click)="goModeSelect()">Mode Don</ion-button>
+        <ion-button class="primary-btn" (click)="retryLoad()">Tekrar Dene</ion-button>
+      </div>
+
+      <div class="action-row" *ngIf="showAssignedState">
+        <ion-button class="primary-btn" (click)="goToDetails()">Canli Takibe Git</ion-button>
+      </div>
+    </section>
+  </div>
+</ion-content>
+
+
+

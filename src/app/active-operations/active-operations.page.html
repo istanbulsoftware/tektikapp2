@@ -1,0 +1,91 @@
+﻿<ion-content [fullscreen]="true" class="app-form-content">
+  <div class="app-form-screen active-ops-shell">
+    <header class="app-page-header">
+      <ion-button fill="clear" class="app-back-btn" (click)="goModeSelect()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+      <h1>Aktif İşlemleriniz</h1>
+    </header>
+
+    <section class="hero-strip">
+      <span>Devam eden kayitlar</span>
+      <h2>Devam etmek istediginiz işlemi secin</h2>
+      <p>Birden fazla aktif kaydiniz var. Dogru operasyon ekranina tek dokunusla devam edebilirsiniz.</p>
+    </section>
+
+    <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+    <div class="empty-card" *ngIf="!isLoading && !items.length">
+      <strong>Aktif işlem bulunmuyor</strong>
+      <span>Yeni bir kurye, taksi veya cekici çağrısiyla devam edebilirsiniz.</span>
+      <ion-button expand="block" (click)="goModeSelect()">Mod Secimine Don</ion-button>
+    </div>
+
+    <div class="ops-grid" *ngIf="items.length">
+      <button type="button" class="ops-card" *ngFor="let item of items" (click)="openItem(item)">
+        <div class="ops-topline">
+          <span class="mode-pill">{{ item.modeLabel }}</span>
+          <span class="state-pill" [class.searching]="item.dispatchState === 'searching'">
+            {{ item.statusLabel }}
+          </span>
+        </div>
+        <strong>{{ item.title }}</strong>
+        <small>{{ item.subtitle }}</small>
+        <div class="ops-map-thumb" *ngIf="item.originLabel || item.destinationLabel">
+          <div class="ops-map-grid"></div>
+          <div class="ops-map-path"></div>
+          <span class="ops-map-dot start"></span>
+          <span class="ops-map-dot end"></span>
+        </div>
+        <div class="ops-mini-map" *ngIf="item.originLabel || item.destinationLabel">
+          <div class="ops-track-line"></div>
+          <div class="ops-stop">
+            <span class="ops-pin start"></span>
+            <div class="ops-map-label">
+              <em>Cikis</em>
+              <span>{{ item.originLabel || '-' }}</span>
+            </div>
+          </div>
+          <div class="ops-stop">
+            <span class="ops-pin end"></span>
+            <div class="ops-map-label">
+              <em>Varis</em>
+              <span>{{ item.destinationLabel || '-' }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="ops-live-row" *ngIf="item.dispatchState === 'assigned' || item.etaText || item.carrierName">
+          <div class="ops-live-pill" *ngIf="item.etaText">
+            <ion-icon name="time-outline"></ion-icon>
+            <span>{{ item.etaText }}</span>
+          </div>
+          <div class="ops-live-pill" *ngIf="item.carrierName">
+            <ion-icon name="person-outline"></ion-icon>
+            <span>{{ item.carrierName }}</span>
+          </div>
+        </div>
+        <div class="ops-live-hint" *ngIf="item.liveHint">
+          {{ item.liveHint }}
+        </div>
+        <div class="ops-meta">
+          <span>{{ item.createdAt | date: 'dd.MM.yyyy HH:mm' }}</span>
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </div>
+        <div class="ops-actions">
+          <ion-button size="small" class="ops-primary" (click)="openItem(item); $event.stopPropagation()">
+            {{ getPrimaryActionLabel(item) }}
+          </ion-button>
+          <ion-button
+            size="small"
+            fill="outline"
+            class="ops-danger"
+            *ngIf="item.dispatchState === 'searching'"
+            (click)="cancelItem(item, $event)">
+            Iptal Et
+          </ion-button>
+        </div>
+      </button>
+    </div>
+  </div>
+</ion-content>
+

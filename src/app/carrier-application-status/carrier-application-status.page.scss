@@ -1,0 +1,78 @@
+.carrier-status-screen {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+}
+
+.status-card {
+  width: min(100%, 460px);
+  display: grid;
+  gap: 16px;
+  text-align: center;
+}
+
+.status-icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #eef6ff 0%, #dfeeff 100%);
+  color: #3f78c8;
+  font-size: 2.2rem;
+}
+
+.status-card h1 {
+  margin: 0;
+  color: #234570;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.status-card p {
+  margin: 0;
+  color: #6b84a8;
+  line-height: 1.65;
+}
+
+.status-meta,
+.review-note {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #f8fbff;
+  text-align: left;
+}
+
+.status-meta div,
+.review-note {
+  box-shadow: inset 0 0 0 1px rgba(128, 161, 202, 0.2);
+}
+
+.status-meta div {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.status-meta span,
+.review-note span {
+  color: #7991b3;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-meta strong,
+.review-note strong {
+  color: #234570;
+  font-size: 0.96rem;
+}
+
+.status-actions {
+  display: grid;
+  gap: 10px;
+}

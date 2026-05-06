@@ -1,0 +1,131 @@
+:host { display: block; }
+
+ion-content.app-form-content {
+  --background: linear-gradient(160deg, #d9eaff 0%, #c8e2ff 46%, #b8d9fb 100%);
+}
+
+.shipment-track-header ion-toolbar {
+  --background: rgba(236, 245, 255, 0.94);
+  --border-color: transparent;
+  --min-height: 60px;
+  backdrop-filter: blur(12px);
+}
+
+.shipment-track-header ion-title {
+  color: #26467a;
+  font-size: 1.24rem;
+  font-weight: 700;
+}
+
+.page-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  min-height: calc(100vh - env(safe-area-inset-bottom) - 30px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.map-box {
+  position: relative;
+  min-height: 0;
+}
+
+.live-map {
+  height: 100%;
+  min-height: 430px;
+  border-radius: 20px;
+  box-shadow: 0 14px 28px rgba(23, 66, 126, 0.28);
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.68);
+}
+
+.live-map.is-empty {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(227, 240, 255, 0.62) 100%),
+    linear-gradient(90deg, rgba(128, 167, 224, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(128, 167, 224, 0.08) 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
+}
+
+.map-mode-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #29518b;
+  font-weight: 700;
+  font-size: 0.82rem;
+  box-shadow: 0 8px 16px rgba(28, 73, 132, 0.14);
+}
+
+.eta-pill {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(237, 247, 255, 0.96) 100%);
+  color: #16406f;
+  font-weight: 700;
+  box-shadow: 0 8px 16px rgba(28, 73, 132, 0.2);
+}
+
+.status-box {
+  border-radius: 16px;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(237, 247, 255, 0.94) 100%);
+  box-shadow: 0 10px 20px rgba(35, 74, 141, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+.live-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.live-line span {
+  color: #54759f;
+  font-weight: 500;
+}
+
+.live-line strong {
+  color: #0f3d71;
+  text-align: right;
+}
+
+.stepper {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.step {
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: #e7f0ff;
+  color: #2e568d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.step.active {
+  background: linear-gradient(180deg, #52b8cf 0%, #39a7c0 100%);
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    min-height: auto;
+    grid-template-rows: auto auto auto;
+  }
+
+  .live-map {
+    min-height: 560px;
+  }
+}

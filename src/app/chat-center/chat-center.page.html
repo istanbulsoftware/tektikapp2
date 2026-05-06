@@ -1,0 +1,53 @@
+﻿<ion-content class="chat-content">
+  <div class="chat-layout">
+    <aside class="conversation-list">
+      <div class="search-shell">
+        <ion-searchbar mode="ios" [(ngModel)]="search" placeholder="Sohbet ara"></ion-searchbar>
+      </div>
+
+      <section class="empty-state" *ngIf="conversations.length === 0">
+        <div class="empty-orb">
+          <ion-icon name="chatbubbles-outline"></ion-icon>
+        </div>
+        <strong>Henüz bir konusma yok</strong>
+        <p>Mesajlasmaya basladiginiz kullanıcılar burada temiz ve anlık bir liste halinde gorunecek.</p>
+        <button type="button" class="empty-refresh" (click)="loadConversations()">
+          Yenile
+        </button>
+      </section>
+
+      <section class="conversation-items" *ngIf="filteredConversations.length > 0">
+        <button
+          type="button"
+          class="conv-item"
+          [class.has-unread-card]="!!conv.unreadCount"
+          *ngFor="let conv of filteredConversations"
+          (click)="openConversation(conv)">
+          <div class="avatar-wrap">
+            <div class="avatar">{{ getAvatarInitials(getConversationTitle(conv)) }}</div>
+            <span class="avatar-presence" [class.has-unread]="!!conv.unreadCount"></span>
+          </div>
+          <div class="conv-body">
+            <div class="conv-top">
+              <strong>{{ getConversationTitle(conv) }}</strong>
+            </div>
+            <small class="conv-preview">{{ getConversationPreview(conv) }}</small>
+          </div>
+          <div class="conv-side">
+            <span class="unread" *ngIf="conv.unreadCount">{{ conv.unreadCount > 99 ? '99+' : conv.unreadCount }}</span>
+            <small class="conv-time" *ngIf="getConversationTime(conv)">{{ getConversationTime(conv) }}</small>
+          </div>
+        </button>
+      </section>
+
+      <section class="empty-state compact" *ngIf="conversations.length > 0 && filteredConversations.length === 0">
+        <div class="empty-orb small">
+          <ion-icon name="search-outline"></ion-icon>
+        </div>
+        <strong>Aramaniza uygun sohbet bulunamadi</strong>
+        <p>Farkli bir isim ya da mesaj içeriği ile tekrar deneyin.</p>
+      </section>
+    </aside>
+  </div>
+</ion-content>
+

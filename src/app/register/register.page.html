@@ -1,0 +1,65 @@
+﻿<ion-content [fullscreen]="true" class="app-form-content register-content">
+  <div class="app-form-screen register-screen">
+
+    <section class="hero-card app-section-block">
+      <img src="assets/logo.png" alt="Kurye logo" class="register-logo" />
+      <div class="hero-text">
+        <h2>Yeni Hesap Olustur</h2>
+        <p>Dakikalar içinde kaydol, gönderilerini tek panelden yonet.</p>
+      </div>
+    </section>
+
+    <section class="register-card app-section-block">
+      <h2 class="app-section-title">Hesap Bilgileri</h2>
+
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-input placeholder="Ad Soyad" [(ngModel)]="fullName"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+        <ion-input type="email" placeholder="E-posta" [(ngModel)]="email"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="call-outline" slot="start"></ion-icon>
+        <ion-input type="tel" placeholder="Telefon" [(ngModel)]="phone"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input type="password" placeholder="Sifre" [(ngModel)]="password"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="agreement-item">
+        <ion-checkbox slot="start" [(ngModel)]="isContractAccepted"></ion-checkbox>
+        <ion-label>
+          <span>Sözleşme ve KVKK metnini okudum, kabul ediyorum.</span>
+        </ion-label>
+      </ion-item>
+
+      <ion-button
+        expand="block"
+        class="app-primary-btn register-btn"
+        (click)="submitRegister()"
+        [disabled]="!isContractAccepted || isSubmitting">
+        {{ isSubmitting ? 'Kaydediliyor...' : 'Kaydi Tamamla' }}
+      </ion-button>
+
+      <div class="benefits">
+        <span><ion-icon name="shield-checkmark-outline"></ion-icon> Guvenli hesap olusturma</span>
+        <span><ion-icon name="flash-outline"></ion-icon> Hızlı teslimat akisi</span>
+        <span><ion-icon name="map-outline"></ion-icon> Canli takip ve bildirim</span>
+      </div>
+    </section>
+
+    <div class="login-link-bottom">
+      <span>Zaten hesabim var</span>
+      <ion-button fill="clear" class="login-link" routerLink="/login">Giris Yap</ion-button>
+    </div>
+  </div>
+</ion-content>
+
+
+

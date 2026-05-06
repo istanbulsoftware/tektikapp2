@@ -1,0 +1,35 @@
+<ion-header translucent="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Profil Duzenle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="app-form-content">
+  <div class="app-form-screen">
+    <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+    <section class="app-section-block form-wrap">
+      <ion-item lines="none">
+        <ion-label position="stacked">Ad Soyad</ion-label>
+        <ion-input [(ngModel)]="fullName" placeholder="Ad Soyad"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Telefon</ion-label>
+        <ion-input [(ngModel)]="phone" placeholder="05xx xxx xx xx"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">E-posta</ion-label>
+        <ion-input [(ngModel)]="email" placeholder="ornek@mail.com"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="save-btn" [disabled]="isLoading || isSaving" (click)="save()">
+        {{ isSaving ? 'Kaydediliyor...' : 'Kaydet' }}
+      </ion-button>
+    </section>
+  </div>
+</ion-content>

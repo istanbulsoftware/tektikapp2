@@ -1,0 +1,131 @@
+﻿<ion-content [fullscreen]="true" class="app-form-content carrier-apply-content">
+  <div class="app-form-screen carrier-apply-screen">
+    <section class="hero-card app-section-block">
+      <div class="hero-copy">
+        <h1>{{ pageTitle }}</h1>
+        <p>{{ pageDescription }}</p>
+      </div>
+      <ion-button fill="clear" class="ghost-back-btn" routerLink="/mode-select">
+        <ion-icon slot="start" name="arrow-back-outline"></ion-icon>
+        Geri Don
+      </ion-button>
+    </section>
+
+    <section class="pending-card app-section-block" *ngIf="latestCarrierApplication?.status === 'pending'">
+      <span class="pending-badge">Onay Bekliyor</span>
+      <strong>{{ latestCarrierApplication?.roleLabel }} basvurunuz incelemede.</strong>
+      <small>{{ latestCarrierApplication?.createdAt | date:'dd.MM.yyyy HH:mm' }}</small>
+    </section>
+
+    <section class="app-section-block form-card">
+      <h2 class="app-section-title">Temel Bilgiler</h2>
+
+      <ion-item lines="none" class="input-item">
+        <ion-input placeholder="Ad Soyad" [(ngModel)]="fullName"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="input-item">
+        <ion-input placeholder="TC / Kimlik No" [(ngModel)]="identityNumber"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="input-item">
+        <ion-input type="date" placeholder="Dogum Tarihi" [(ngModel)]="birthDate"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="input-item">
+        <ion-input type="tel" placeholder="Telefon" [(ngModel)]="phone"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="input-item">
+        <ion-input type="email" placeholder="E-posta" [(ngModel)]="email"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="input-item">
+        <ion-input placeholder="Sehir / Ilce" [(ngModel)]="cityDistrict"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="input-item">
+        <ion-input placeholder="Ehliyet Sinifi" [(ngModel)]="licenseClass"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="input-item" *ngIf="showCourierFields || showTaxiFields">
+        <ion-input type="number" placeholder="Gunluk Calisma Saati" [(ngModel)]="dailyHours"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="input-item" *ngIf="showCourierFields || showTaxiFields || showTowFields">
+        <ion-input placeholder="Araç Plakasi" [(ngModel)]="vehiclePlate"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="toggle-item">
+        <ion-checkbox slot="start" [(ngModel)]="hasExperience"></ion-checkbox>
+        <ion-label>Daha once bu alanda deneyimim var</ion-label>
+      </ion-item>
+      <ion-item lines="none" class="textarea-item">
+        <ion-textarea autoGrow="true" label="Notlar" labelPlacement="stacked" placeholder="Kisa notlarinizi buraya yazin" [(ngModel)]="notes"></ion-textarea>
+      </ion-item>
+    </section>
+
+    <section class="app-section-block form-card" *ngIf="showTaxiFields">
+      <h2 class="app-section-title">Taksi Bilgileri</h2>
+      <ion-item lines="none" class="input-item">
+        <ion-input placeholder="Taksi Lisans Numarasi" [(ngModel)]="taxiLicenseNumber"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="select-item">
+        <ion-select interface="popover" label="Vardiya" labelPlacement="stacked" [(ngModel)]="drivingShift">
+          <ion-select-option value="day">Gunduz</ion-select-option>
+          <ion-select-option value="night">Gece</ion-select-option>
+          <ion-select-option value="flexible">Esnek</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </section>
+
+    <section class="app-section-block form-card" *ngIf="showTowFields">
+      <h2 class="app-section-title">Cekici Bilgileri</h2>
+      <ion-item lines="none" class="select-item">
+        <ion-select interface="popover" label="Cekici Tipi" labelPlacement="stacked" [(ngModel)]="towVehicleType">
+          <ion-select-option value="flatbed">Platform</ion-select-option>
+          <ion-select-option value="hook">Kancali</ion-select-option>
+          <ion-select-option value="multi">Coklu Taşıyıcı</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item lines="none" class="input-item">
+        <ion-input type="number" placeholder="Servis Yaricapi (km)" [(ngModel)]="serviceRadiusKm"></ion-input>
+      </ion-item>
+      <div class="chip-grid">
+        <button type="button" class="chip-btn" [class.active]="roadsideSupportTypes.includes('car')" (click)="toggleRoadsideSupport('car')">Otomobil</button>
+        <button type="button" class="chip-btn" [class.active]="roadsideSupportTypes.includes('motorcycle')" (click)="toggleRoadsideSupport('motorcycle')">Motosiklet</button>
+        <button type="button" class="chip-btn" [class.active]="roadsideSupportTypes.includes('commercial')" (click)="toggleRoadsideSupport('commercial')">Ticari</button>
+        <button type="button" class="chip-btn" [class.active]="roadsideSupportTypes.includes('heavy')" (click)="toggleRoadsideSupport('heavy')">Agir Vasita</button>
+      </div>
+    </section>
+
+    <section class="app-section-block form-card">
+      <h2 class="app-section-title">Evrak Yukleme</h2>
+      <div class="upload-grid">
+        <label class="upload-card">
+          <span>Ehliyet</span>
+          <strong>{{ fileName('licensePhoto') || 'Dosya sec' }}</strong>
+          <input type="file" accept="image/*,.pdf" (change)="onFileSelected($event, 'licensePhoto')" hidden />
+        </label>
+        <label class="upload-card">
+          <span>Kimlik On</span>
+          <strong>{{ fileName('identityFront') || 'Dosya sec' }}</strong>
+          <input type="file" accept="image/*,.pdf" (change)="onFileSelected($event, 'identityFront')" hidden />
+        </label>
+        <label class="upload-card">
+          <span>Kimlik Arka</span>
+          <strong>{{ fileName('identityBack') || 'Dosya sec' }}</strong>
+          <input type="file" accept="image/*,.pdf" (change)="onFileSelected($event, 'identityBack')" hidden />
+        </label>
+        <label class="upload-card">
+          <span>Adli Sicil</span>
+          <strong>{{ fileName('criminalRecord') || 'Dosya sec' }}</strong>
+          <input type="file" accept="image/*,.pdf" (change)="onFileSelected($event, 'criminalRecord')" hidden />
+        </label>
+      </div>
+    </section>
+
+    <section class="app-section-block consent-card">
+      <ion-item lines="none" class="toggle-item">
+        <ion-checkbox slot="start" [(ngModel)]="kvkkAccepted"></ion-checkbox>
+        <ion-label>KVKK ve taşıyıcı basvuru şartlarini kabul ediyorum.</ion-label>
+      </ion-item>
+    </section>
+
+    <ion-button expand="block" class="app-primary-btn submit-btn" [disabled]="!canSubmit || isSubmitting" (click)="submit()">
+      {{ submitLabel }}
+    </ion-button>
+  </div>
+</ion-content>
+

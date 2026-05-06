@@ -1,0 +1,60 @@
+:root {
+  --ion-font-family: "Segoe UI", "SF Pro Display", "Trebuchet MS", sans-serif;
+
+  --ion-color-primary: #3d7ff2;
+  --ion-color-primary-rgb: 61, 127, 242;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #366fd5;
+  --ion-color-primary-tint: #518cf4;
+
+  --ion-color-secondary: #55b9c8;
+  --ion-color-secondary-rgb: 85, 185, 200;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #4ba3b0;
+  --ion-color-secondary-tint: #66c0ce;
+
+  --ion-color-tertiary: #f6c85b;
+  --ion-color-tertiary-rgb: 246, 200, 91;
+  --ion-color-tertiary-contrast: #173768;
+  --ion-color-tertiary-contrast-rgb: 23, 55, 104;
+  --ion-color-tertiary-shade: #d9b04f;
+  --ion-color-tertiary-tint: #f7ce6c;
+
+  --ion-color-success: #31b67a;
+  --ion-color-warning: #f1b949;
+  --ion-color-danger: #e16773;
+  --ion-color-medium: #7088b4;
+  --ion-color-light: #f4f8ff;
+  --ion-color-dark: #1a325d;
+
+  --app-bg-top: #f7fbff;
+  --app-bg-mid: #eaf2ff;
+  --app-bg-bottom: #dbe9ff;
+  --app-surface: rgba(255, 255, 255, 0.92);
+  --app-surface-strong: #ffffff;
+  --app-surface-muted: rgba(236, 244, 255, 0.82);
+  --app-border: rgba(152, 184, 232, 0.42);
+  --app-border-strong: rgba(96, 142, 216, 0.34);
+  --app-shadow: 0 16px 40px rgba(49, 91, 158, 0.12);
+  --app-shadow-soft: 0 10px 24px rgba(77, 122, 194, 0.12);
+  --app-text: #1c3767;
+  --app-text-soft: #6781ae;
+  --app-radius-xl: 28px;
+  --app-radius-lg: 22px;
+  --app-radius-md: 18px;
+  --app-radius-sm: 14px;
+
+  --ion-background-color: #edf4ff;
+  --ion-background-color-rgb: 237, 244, 255;
+  --ion-text-color: #1c3767;
+  --ion-text-color-rgb: 28, 55, 103;
+
+  --ion-toolbar-background: rgba(250, 252, 255, 0.9);
+  --ion-toolbar-border-color: rgba(154, 183, 225, 0.22);
+  --ion-tab-bar-background: rgba(252, 253, 255, 0.95);
+  --ion-tab-bar-border-color: rgba(160, 187, 229, 0.3);
+  --ion-card-background: rgba(255, 255, 255, 0.9);
+  --ion-item-background: transparent;
+}

@@ -1,0 +1,112 @@
+﻿<ion-content [fullscreen]="true" class="app-form-content tow-requests-page">
+  <div class="app-form-screen page-shell">
+    <header class="app-page-header">
+      <h1>Yol Yardim Taleplerim</h1>
+    </header>
+
+    <section class="app-section-block">
+      <div class="filters">
+        <button type="button" class="chip" [class.active]="filter==='future'" (click)="filter='future'">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>Aktif</span>
+        </button>
+        <button type="button" class="chip" [class.active]="filter==='past'" (click)="filter='past'">
+          <ion-icon name="archive-outline"></ion-icon>
+          <span>Geçmiş</span>
+        </button>
+        <button type="button" class="chip create" routerLink="/tow-call">
+          <ion-icon name="add-outline"></ion-icon>
+          <span>Yeni Çağrı</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="app-section-block list">
+      <article class="card" *ngFor="let item of filteredRequests">
+        <div class="top">
+          <strong>{{ item.title }}</strong>
+          <span>{{ item.status }}</span>
+        </div>
+        <small class="code">{{ item.id }}</small>
+
+        <div class="map-thumb">
+          <div class="map-grid"></div>
+          <div class="map-path"></div>
+          <span class="map-dot start"></span>
+          <span class="map-dot end"></span>
+        </div>
+
+        <div class="mini-route">
+          <div class="route-line"></div>
+          <div class="route-stop">
+            <span class="pin start"></span>
+            <div class="route-copy">
+              <em>Araç konumu</em>
+              <strong>{{ item.origin }}</strong>
+            </div>
+          </div>
+          <div class="route-stop">
+            <span class="pin end"></span>
+            <div class="route-copy">
+              <em>Servis noktasi</em>
+              <strong>{{ item.destination }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta">
+          <small>{{ item.date }}</small>
+          <small>{{ item.price }}</small>
+        </div>
+
+        <div class="carrier-chip" *ngIf="item.carrierName">
+          <ion-icon name="construct-outline"></ion-icon>
+          <span>{{ item.carrierName }}</span>
+        </div>
+
+        <div class="rating-chip" *ngIf="item.reviewLabel">
+          <ion-icon name="star"></ion-icon>
+          <span>{{ item.reviewLabel }}</span>
+        </div>
+
+        <div class="review-pending-chip" *ngIf="item.reviewPending">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          <span>Puanlama bekliyor</span>
+        </div>
+
+        <div class="live-chip" *ngIf="item.eta !== '-' || item.liveSummary !== 'Canli takip bekleniyor'">
+          <ion-icon name="construct-outline"></ion-icon>
+          <span>{{ item.eta !== '-' ? item.eta + ' · ' : '' }}{{ item.liveSummary }}</span>
+        </div>
+
+        <div class="actions">
+          <ion-button
+            size="small"
+            fill="outline"
+            [routerLink]="item.period === 'past' ? ['/tow-call'] : [item.dispatchState === 'searching' ? '/operation-search' : '/tow-request-detail']"
+            [queryParams]="item.period === 'past' ? { repeatId: item.rawId } : (item.dispatchState === 'searching' ? { type: 'tow', id: item.rawId } : { id: item.rawId })">
+            {{ getPrimaryActionLabel(item) }}
+          </ion-button>
+          <ion-button
+            size="small"
+            fill="outline"
+            color="medium"
+            *ngIf="item.period === 'past'"
+            [routerLink]="['/tow-request-detail']"
+            [queryParams]="{ id: item.rawId }">
+            {{ getDetailActionLabel(item) }}
+          </ion-button>
+          <ion-button
+            size="small"
+            color="danger"
+            fill="clear"
+            *ngIf="item.dispatchState === 'searching'"
+            (click)="cancelRequest(item)">
+            Iptal Et
+          </ion-button>
+        </div>
+      </article>
+    </section>
+  </div>
+</ion-content>
+

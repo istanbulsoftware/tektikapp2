@@ -1,0 +1,97 @@
+﻿<ion-content [fullscreen]="true" [scrollY]="false" class="carrier-page">
+  <div class="map-layer">
+    <div #mapRef class="map-canvas"></div>
+    <div class="map-overlay"></div>
+  </div>
+
+  <div class="page-shell carrier-shell">
+    <section class="brand-strip">
+      <img *ngIf="brandLogoUrl" [src]="brandLogoUrl" alt="Website logosu" class="brand-logo" />
+      <button type="button" class="profile-indicator" aria-label="Token durumu">
+        <ion-icon name="person-circle-outline"></ion-icon>
+        <span class="token-dot" [class.valid]="hasValidToken"></span>
+        <span class="socket-dot" [class.connected]="isSocketConnected"></span>
+      </button>
+    </section>
+
+    <section class="status-strip" *ngIf="overview">
+      <button type="button" class="status-pill available" [class.active]="overview.availabilityStatus === 'available'" (click)="updateAvailability('available')">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <span>Check-in Ol</span>
+      </button>
+      <button type="button" class="status-pill busy" [class.active]="overview.availabilityStatus === 'busy'" (click)="updateAvailability('busy')">
+        <ion-icon name="time-outline"></ion-icon>
+        <span>Mesgul</span>
+      </button>
+      <button type="button" class="status-pill offline" [class.active]="overview.availabilityStatus === 'offline'" (click)="updateAvailability('offline')">
+        <ion-icon name="moon-outline"></ion-icon>
+        <span>Mola</span>
+      </button>
+    </section>
+
+    <section class="workbench-footer" *ngIf="overview">
+      <div class="incoming-offer-card" [class.empty]="!hasIncomingOffer">
+        <div class="incoming-offer-head">
+          <div class="incoming-offer-left" *ngIf="hasIncomingOffer; else noOfferTemplate">
+            <ion-icon name="flash-outline"></ion-icon>
+            <div>
+              <strong>{{ incomingOfferTitle }}</strong>
+            </div>
+          </div>
+          <ng-template #noOfferTemplate>
+            <div class="incoming-offer-left">
+              <ion-icon name="pause-circle-outline"></ion-icon>
+              <div>
+                <strong>Anlık is yok</strong>
+                <small>Yeni teklif geldiginde burada detaylari gorunecek.</small>
+              </div>
+            </div>
+          </ng-template>
+          <span class="incoming-offer-count" *ngIf="hasIncomingOffer">{{ incomingOfferCount }}</span>
+        </div>
+        <div class="offer-highlight" *ngIf="hasIncomingOffer">
+          <div class="offer-line">
+            <span class="offer-label">Nereden</span>
+            <strong>{{ formatOfferArea(latestOffer?.pickupAddress) }}</strong>
+          </div>
+          <div class="offer-line">
+            <span class="offer-label">Nereye</span>
+            <strong>{{ formatOfferArea(latestOffer?.destinationAddress) }}</strong>
+          </div>
+          <div class="offer-kpis">
+            <article>
+              <span>Teslimat</span>
+              <strong>{{ incomingOfferDeliveryPointCount }}</strong>
+            </article>
+            <article>
+              <span>Fiyat</span>
+              <strong>{{ incomingOfferAmount || 0 | number: '1.0-0' }} TL</strong>
+            </article>
+            <article>
+              <span>Mesafe</span>
+              <strong>{{ formatDistance(incomingOfferDistanceKm) }}</strong>
+            </article>
+          </div>
+        </div>
+        <button type="button" class="offer-accept-btn" *ngIf="hasIncomingOffer" [disabled]="isUpdating || offerRemainingSeconds <= 0" (click)="acceptIncomingOffer()">
+          Teklifi Kabul Et ({{ offerRemainingSeconds }} sn)
+        </button>
+      </div>
+
+      <div class="status-message" [class.available]="overview.availabilityStatus === 'available'" [class.busy]="overview.availabilityStatus === 'busy'" [class.offline]="overview.availabilityStatus === 'offline'">
+        {{ availabilityMessage }}
+      </div>
+      <div class="footer-stats">
+        <article class="footer-stat completed">
+          <small>Bugun biten is</small>
+          <strong>{{ overview.stats.completedToday || 0 }}</strong>
+        </article>
+        <article class="footer-stat active">
+          <small>Elimdeki aktif is</small>
+          <strong>{{ overview.stats.activeCount || 0 }}</strong>
+        </article>
+      </div>
+    </section>
+  </div>
+</ion-content>
+

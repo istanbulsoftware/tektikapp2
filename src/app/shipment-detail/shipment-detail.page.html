@@ -1,0 +1,242 @@
+﻿<div class="ion-page">
+  <ion-header class="shipment-detail-header">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button fill="clear" class="app-back-btn" routerLink="/tabs/courier-shipments">
+          <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      <ion-title>Gönderi Detayi</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true" class="app-form-content">
+    <div class="app-form-screen page-shell">
+    <div class="app-soft-glow app-soft-glow-top"></div>
+    <div class="app-soft-glow app-soft-glow-bottom"></div>
+
+    <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+    <ng-container *ngIf="shipment as data">
+      <section class="detail-card app-section-block">
+        <div class="pool-banner" *ngIf="isPoolWaiting">
+          <ion-icon name="hourglass-outline"></ion-icon>
+          <div>
+            <strong>Gönderi havuzda bekliyor</strong>
+            <small>Uygun kurye bulununca arama tekrar sonuclanacak. Bildirim gönderilecektir.</small>
+          </div>
+        </div>
+        <div class="row"><span>Gönderi No</span><strong>{{ shipmentCode }}</strong></div>
+        <div class="row"><span>Durum</span><strong>{{ statusText }}</strong></div>
+        <div class="row"><span>Arama Durumu</span><strong>{{ dispatchStatusText }}</strong></div>
+        <div class="row"><span>Servis</span><strong>{{ serviceTypeText }}</strong></div>
+        <div class="row"><span>Araç</span><strong>{{ data.vehicleType === 'araba' ? 'Araba' : 'Motor' }}</strong></div>
+        <div class="row"><span>Paket Turu</span><strong>{{ packageTypeText }}</strong></div>
+        <div class="row"><span>Agirlik</span><strong>{{ data.weightTier }} kg</strong></div>
+        <div class="row"><span>Mesafe</span><strong>{{ data.distanceKm | number: '1.1-1' }} km</strong></div>
+        <div class="row"><span>Toplam Tutar</span><strong>{{ data.totalPrice | number: '1.2-2' }} TL</strong></div>
+        <div class="row"><span>Teslimat Adedi</span><strong>{{ data.dropoffs.length }}</strong></div>
+        <div class="row" *ngIf="data.scheduledAt"><span>Teslimat Zamani</span><strong>{{ data.scheduledAt | date: 'dd.MM.yyyy HH:mm' }}</strong></div>
+        <div class="row"><span>Olusturma</span><strong>{{ data.createdAt | date: 'dd.MM.yyyy HH:mm' }}</strong></div>
+      </section>
+
+      <section class="detail-card app-section-block">
+        <h2 class="app-section-title">Adres Bilgileri</h2>
+        <div class="address-block">
+          <small>Cikis Adresi</small>
+          <strong>{{ data.pickup.label || 'Cikis' }}</strong>
+          <p>{{ data.pickup.addressLine }}</p>
+        </div>
+        <div class="address-block" *ngFor="let drop of data.dropoffs; let i = index">
+          <small>Teslimat {{ i + 1 }}</small>
+          <strong>{{ drop.label || ('Teslimat ' + (i + 1)) }}</strong>
+          <p>{{ drop.addressLine }}</p>
+        </div>
+      </section>
+
+      <section class="detail-card app-section-block">
+        <h2 class="app-section-title">Fatura Ozeti</h2>
+        <div class="invoice-head">
+          <div>
+            <span>Fatura No</span>
+            <strong>{{ invoiceNo }}</strong>
+          </div>
+          <div>
+            <span>Tutar</span>
+            <strong>{{ data.totalPrice | number: '1.2-2' }} TL</strong>
+          </div>
+        </div>
+        <div class="invoice-lines">
+          <div class="invoice-line" *ngFor="let line of invoiceLines">
+            <span>{{ line.label }}</span>
+            <strong>{{ line.value }}</strong>
+          </div>
+        </div>
+        <ion-button expand="block" fill="outline" (click)="downloadInvoicePdf()">
+          PDF Indir
+        </ion-button>
+      </section>
+
+      <section class="detail-card app-section-block">
+        <h2 class="app-section-title">Teslimat Akisi</h2>
+        <div class="timeline-list">
+          <article class="timeline-item" *ngFor="let item of timelineItems; let isLast = last">
+            <div class="timeline-rail">
+              <span class="timeline-dot"></span>
+              <span class="timeline-line" *ngIf="!isLast"></span>
+            </div>
+            <div class="timeline-copy">
+              <div class="timeline-head">
+                <strong>{{ item.title }}</strong>
+                <small>{{ item.timeLabel }}</small>
+              </div>
+              <p *ngIf="item.description">{{ item.description }}</p>
+              <span class="timeline-actor">{{ item.actorLabel }}</span>
+            </div>
+          </article>
+        </div>
+        <ion-button expand="block" fill="outline" [routerLink]="['/shipment-map-track']" [queryParams]="{ id: data._id }">
+          Harita Uzerinde Takip Et
+        </ion-button>
+      </section>
+
+      <section class="detail-card app-section-block" *ngIf="hasLiveTracking">
+        <h2 class="app-section-title">Canli Kurye Takibi</h2>
+        <div class="tracking-summary">
+          <div>
+            <span>Durum</span>
+            <strong>{{ liveStatus }}</strong>
+          </div>
+          <div>
+            <span>ETA</span>
+            <strong>{{ etaText }}</strong>
+          </div>
+          <div>
+            <span>Kalan Mesafe</span>
+            <strong>{{ liveDistanceText }}</strong>
+          </div>
+        </div>
+        <div class="map-stage">
+          <div #liveMapRef class="detail-live-map"></div>
+          <div class="map-overlay">
+            <span class="map-mode-pill">Kurye rotasi</span>
+            <div class="map-overlay-grid">
+              <div>
+                <small>Canli durum</small>
+                <strong>{{ liveStatus }}</strong>
+              </div>
+              <div>
+                <small>ETA</small>
+                <strong>{{ etaText }}</strong>
+              </div>
+            </div>
+            <div class="map-bottom-sheet">
+              <div class="map-bottom-copy">
+                <small>Guncel hedef</small>
+                <strong>{{ trackingTargetText }}</strong>
+              </div>
+              <ion-button fill="solid" size="small" class="map-focus-btn" (click)="focusLiveRoute()">
+                Rotaya odaklan
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-card app-section-block" *ngIf="data.assignedCarrier as carrier">
+        <h2 class="app-section-title">Taşıyıcı Bilgileri</h2>
+        <div class="carrier-card">
+          <div class="carrier-avatar">{{ carrier.fullName.charAt(0) }}</div>
+          <div class="carrier-copy">
+            <strong>{{ carrier.fullName }}</strong>
+            <span>{{ carrier.roleLabel }}<ng-container *ngIf="carrier.vehicleLabel"> · {{ carrier.vehicleLabel }}</ng-container></span>
+            <small *ngIf="carrier.phone">{{ carrier.phone }}</small>
+          </div>
+          <div class="carrier-rating" *ngIf="carrier.rating">
+            <b>{{ carrier.rating | number: '1.1-1' }}</b>
+            <span>{{ carrier.totalReviews || 0 }} yorum</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-card app-section-block" *ngIf="data.assignedCarrier as carrier">
+        <h2 class="app-section-title">Hızlı İşlemler</h2>
+        <div class="quick-actions">
+          <ion-button
+            *ngIf="carrier.phone"
+            class="quick-call"
+            [href]="'tel:' + carrier.phone">
+            Taşıyıcıyi Ara
+          </ion-button>
+          <ion-button
+            fill="outline"
+            class="quick-support"
+            routerLink="/tabs/support"
+            [queryParams]="{
+              mode: 'courier',
+              operationType: 'shipment',
+              operationId: data._id,
+              title: shipmentCode,
+              status: data.status
+            }">
+            Destek Al
+          </ion-button>
+        </div>
+      </section>
+
+      <section class="detail-card app-section-block" *ngIf="existingReview || canReview">
+        <h2 class="app-section-title">Teslimat Sonrasi Degerlendirme</h2>
+        <div *ngIf="existingReview as review" class="review-summary">
+          <div class="review-head">
+            <div class="review-stars">{{ '★'.repeat(review.rating) }}{{ '☆'.repeat(5 - review.rating) }}</div>
+            <ion-button *ngIf="canEditReview && !reviewEditing" size="small" fill="outline" class="review-edit-btn" (click)="startReviewEdit()">
+              Puani Guncelle
+            </ion-button>
+          </div>
+          <p *ngIf="review.comment">{{ review.comment }}</p>
+          <small>
+            {{ (review.updatedAt || review.createdAt) | date: 'dd.MM.yyyy HH:mm' }}
+            <ng-container *ngIf="review.updatedAt && review.createdAt && review.updatedAt !== review.createdAt"> · Guncellendi</ng-container>
+          </small>
+        </div>
+        <div *ngIf="canReview || reviewEditing" class="review-form">
+          <label>Puaniniz</label>
+          <div class="review-rating-row">
+            <button
+              type="button"
+              class="review-star-btn"
+              *ngFor="let star of [1,2,3,4,5]"
+              [class.active]="reviewRating >= star"
+              (click)="reviewRating = star">
+              ★
+            </button>
+          </div>
+          <ion-textarea
+            [(ngModel)]="reviewComment"
+            autoGrow="true"
+            fill="outline"
+            label="Yorum"
+            labelPlacement="stacked"
+            placeholder="Teslimat deneyiminizi kisa bir notla paylasin"></ion-textarea>
+          <div class="review-form-actions">
+            <ion-button *ngIf="reviewEditing" expand="block" fill="outline" (click)="cancelReviewEdit()">
+              Vazgec
+            </ion-button>
+            <ion-button expand="block" (click)="submitReview()" [disabled]="reviewSubmitting">
+              {{ reviewEditing ? 'Degerlendirmeyi Guncelle' : 'Degerlendirmeyi Gönder' }}
+            </ion-button>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-card app-section-block" *ngIf="canCancel">
+        <h2 class="app-section-title">Operasyon</h2>
+        <div class="ops-grid">
+          <ion-button size="small" class="op-btn op-cancel full" (click)="cancelShipment()">Gönderiyi Iptal Et</ion-button>
+        </div>
+      </section>
+    </ng-container>
+    </div>
+  </ion-content>
+</div>
+

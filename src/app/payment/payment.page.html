@@ -1,0 +1,63 @@
+﻿<ion-header translucent="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Ödeme Ekrani</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="app-form-content">
+  <div class="app-form-screen page-shell">
+    <div class="app-soft-glow app-soft-glow-top"></div>
+    <div class="app-soft-glow app-soft-glow-bottom"></div>
+
+    <section class="app-section-block summary-card">
+      <h2 class="app-section-title">Siparis Ozeti</h2>
+      <div class="summary-grid">
+        <div><span>Araç</span><strong>{{ vehicleLabel }}</strong></div>
+        <div><span>Mesafe</span><strong>{{ distanceLabel }}</strong></div>
+        <div><span>Temel Ucret</span><strong>{{ baseFee | number: '1.2-2' }} TL</strong></div>
+        <div><span>Km Ucreti</span><strong>{{ kmFee | number: '1.2-2' }} TL</strong></div>
+      </div>
+      <div class="grand-total">Toplam Ödeme: <b>{{ totalPrice | number: '1.2-2' }} TL</b></div>
+    </section>
+
+    <section class="app-section-block">
+      <h2 class="app-section-title">Ödeme Yontemi</h2>
+      <div class="method-list">
+        <button
+          type="button"
+          class="method-card"
+          *ngFor="let method of methods"
+          [class.active]="selectedMethod === method.id"
+          (click)="selectMethod(method.id)">
+          <ion-icon [name]="method.icon"></ion-icon>
+          <div>
+            <strong>{{ method.label }}</strong>
+            <small>{{ method.detail }}</small>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section class="app-section-block card-box" *ngIf="selectedMethod === 'card'">
+      <h2 class="app-section-title">Kart Bilgileri</h2>
+      <ion-item lines="none" class="input-item"><ion-input placeholder="Kart uzerindeki isim"></ion-input></ion-item>
+      <ion-item lines="none" class="input-item"><ion-input placeholder="0000 0000 0000 0000"></ion-input></ion-item>
+      <div class="two-cols">
+        <ion-item lines="none" class="input-item"><ion-input placeholder="AA/YY"></ion-input></ion-item>
+        <ion-item lines="none" class="input-item"><ion-input placeholder="CVV"></ion-input></ion-item>
+      </div>
+      <ion-item lines="none" class="check-item">
+        <ion-checkbox slot="start" [(ngModel)]="useInvoiceAddress"></ion-checkbox>
+        <ion-label>Fatura adresini teslimat adresi ile ayni kullan</ion-label>
+      </ion-item>
+    </section>
+  </div>
+
+  <div class="payment-bottom-dock">
+    <ion-button expand="block" class="app-primary-btn" [disabled]="isCompleting" (click)="completePayment()">Ödemeyi Tamamla</ion-button>
+  </div>
+</ion-content>
+

@@ -1,0 +1,197 @@
+﻿<ion-content [fullscreen]="true" class="taxi-page">
+  <div class="map-stage">
+    <div #mapCanvas class="map-canvas"></div>
+    <div class="map-overlay"></div>
+
+    <div class="eta-bubble">1 dk</div>
+
+    <ion-button fill="solid" class="locate-btn" (click)="locateMe()">
+      <ion-icon slot="icon-only" name="navigate-outline"></ion-icon>
+    </ion-button>
+
+    <button type="button" class="search-wrap" (click)="openAddressModal()">
+      <ion-icon name="search-outline"></ion-icon>
+      <span>{{ destinationLabel }}</span>
+    </button>
+
+    <div class="quick-dests">
+      <button type="button" *ngFor="let address of quickAddresses" (click)="selectQuickAddress(address)">
+        <strong>{{ address.title }}</strong>
+        <small>{{ address.address }}</small>
+      </button>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="wait-insight" [ngClass]="'tone-' + demandTone">
+      <div>
+        <strong>Tahmini taksi bulunma süresi</strong>
+        <span>{{ estimatedWaitMinutes }} dk</span>
+      </div>
+      <small>{{ demandLevel }} yogunluk · {{ dispatchHintText }}</small>
+    </div>
+
+    <div class="toggles">
+      <div class="toggle-item">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <span>Taksimetre Ac</span>
+        <ion-toggle [(ngModel)]="meterOn"></ion-toggle>
+      </div>
+      <div class="toggle-item">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <span>Bahsisli Cagir</span>
+        <ion-toggle [(ngModel)]="tipCall"></ion-toggle>
+      </div>
+    </div>
+
+    <div class="taxi-types">
+      <button
+        type="button"
+        *ngFor="let taxi of taxiTypes"
+        [class.active]="selectedTaxiType === taxi.id"
+        (click)="selectTaxiType(taxi.id)">
+        <img [src]="taxi.img" alt="Taxi placeholder" />
+        <strong>{{ taxi.name }}</strong>
+      </button>
+    </div>
+
+    <div class="payment-options">
+      <button
+        type="button"
+        class="payment-option"
+        [class.active]="selectedPaymentType === 'card'"
+        (click)="selectPaymentType('card')">
+        Kredi Karti
+      </button>
+      <button
+        type="button"
+        class="payment-option"
+        [class.active]="selectedPaymentType === 'cash'"
+        (click)="selectPaymentType('cash')">
+        Pesin Ödeme
+      </button>
+    </div>
+
+  </section>
+
+  <div class="bottom-dock">
+    <ion-button
+      expand="block"
+      class="call-btn"
+      (click)="callTaxi()"
+      [disabled]="!canCallTaxi">
+      {{ isSubmitting ? 'Gönderiliyor...' : (hasSelectedDestination ? ('bitaksi gönder (' + (estimatedFare | number: '1.2-2') + ' TL)') : 'bitaksi gönder') }}
+    </ion-button>
+  </div>
+
+  <ion-modal [isOpen]="isAddressModalOpen" class="taxi-address-modal" (didDismiss)="closeAddressModal()">
+    <ng-template>
+      <ion-content class="address-modal-content">
+        <div class="address-modal-shell" *ngIf="!isMapPickerOpen">
+          <header class="address-modal-header">
+            <ion-button fill="clear" class="close-btn" (click)="closeAddressModal()">
+              <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+            </ion-button>
+            <h2>Adres Secimi</h2>
+          </header>
+
+          <section class="pickup-row">
+            <ion-icon name="locate" class="pickup-icon"></ion-icon>
+            <div>
+              <strong>{{ pickupAddress.address }}</strong>
+            </div>
+          </section>
+
+          <div class="address-search-wrap">
+            <ion-icon name="search-outline"></ion-icon>
+            <input
+              #modalSearchInput
+              type="text"
+              class="address-search-input"
+              placeholder="Nereye gidiyorsun?"
+              [(ngModel)]="searchText"
+              (input)="onModalSearchInput($any($event.target).value)" />
+          </div>
+
+          <div class="city-limit-alert" *ngIf="cityError">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <div>
+              <strong>Sadece Istanbul ve Bursa</strong>
+              <small>{{ cityError }}</small>
+            </div>
+          </div>
+
+          <section class="search-results" *ngIf="modalPredictions.length">
+            <button
+              type="button"
+              class="search-result-item"
+              *ngFor="let item of modalPredictions"
+              (click)="selectModalPrediction(item)">
+              <ion-icon name="location-outline"></ion-icon>
+              <div>
+                <strong>{{ item.mainText }}</strong>
+                <small>{{ item.secondaryText }}</small>
+              </div>
+            </button>
+          </section>
+
+          <button type="button" class="map-pick-btn" (click)="selectFromMapCenter()">
+            <ion-icon name="navigate-outline"></ion-icon>
+            <span>Haritadan sec</span>
+          </button>
+
+          <section class="address-section" *ngIf="filteredSavedAddresses.length && !modalPredictions.length">
+            <h3>Kayitli Adreslerim</h3>
+            <button type="button" class="address-item" *ngFor="let item of filteredSavedAddresses" (click)="selectDestination(item)">
+              <ion-icon [name]="item.icon || 'bookmark-outline'"></ion-icon>
+              <div>
+                <strong>{{ item.title }}</strong>
+                <small>{{ item.address }}</small>
+              </div>
+            </button>
+          </section>
+
+        </div>
+
+        <div class="map-picker-shell" *ngIf="isMapPickerOpen">
+          <header class="address-modal-header">
+            <ion-button fill="clear" class="close-btn" (click)="closeMapPicker()">
+              <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+            </ion-button>
+            <h2>Adres Secimi</h2>
+            <span></span>
+          </header>
+
+          <div class="map-picker-canvas-wrap">
+            <div #mapPickCanvas class="map-picker-canvas"></div>
+            <div class="map-picked-address">
+              <ion-icon name="location"></ion-icon>
+              <span>{{ mapPickerAddressText || 'Adres yükleniyor...' }}</span>
+            </div>
+            <div class="map-center-pin">
+              <ion-icon name="flag-outline"></ion-icon>
+            </div>
+            <ion-button fill="solid" class="map-locate-btn" (click)="locateMe()">
+              <ion-icon slot="icon-only" name="navigate-outline"></ion-icon>
+            </ion-button>
+          </div>
+
+          <div class="map-picker-bottom">
+            <div class="city-limit-alert map-city-alert" *ngIf="cityError">
+              <ion-icon name="alert-circle-outline"></ion-icon>
+              <div>
+                <strong>Sadece Istanbul ve Bursa</strong>
+                <small>{{ cityError }}</small>
+              </div>
+            </div>
+            <p>Seni birakacagimiz adresi belirle</p>
+            <ion-button expand="block" class="use-address-btn" (click)="applyMapPickedAddress()">
+              Bu Adresi Kullan
+            </ion-button>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+

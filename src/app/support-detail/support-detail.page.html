@@ -1,0 +1,76 @@
+﻿<ion-header translucent="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Destek Detayi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="app-form-content">
+  <div class="app-form-screen page-shell" *ngIf="ticket as t">
+    <section class="app-section-block detail-head">
+      <div class="top">
+        <strong>{{ t.ticketNo }}</strong>
+        <span>{{ statusLabel(t.status) }}</span>
+      </div>
+      <h2>{{ t.subject }}</h2>
+      <small>Olusturma: {{ t.createdAt | date:'dd.MM.yyyy HH:mm' }}</small>
+    </section>
+
+    <section class="app-section-block messages">
+      <article class="msg" *ngFor="let msg of t.messages" [class.support]="msg.senderType === 'support'">
+        <div class="meta">
+          <strong>{{ msg.senderType === 'support' ? 'Destek Ekibi' : 'Siz' }}</strong>
+          <small>{{ msg.createdAt | date:'dd.MM.yyyy HH:mm' }}</small>
+        </div>
+        <p>{{ msg.message }}</p>
+        <div class="msg-attachments" *ngIf="msg.attachments?.length">
+          <a class="img-link" *ngFor="let item of msg.attachments" [href]="item.url" target="_blank" rel="noopener">
+            <img [src]="item.url" [alt]="item.name || 'gorsel'" />
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <section class="app-section-block reply-box" *ngIf="t.status !== 'closed'">
+      <ion-item lines="none" class="input-item textarea">
+        <ion-label position="stacked">Cevabiniz</ion-label>
+        <ion-textarea [(ngModel)]="replyText" rows="3" autoGrow="true" placeholder="Mesajinizi yazin"></ion-textarea>
+      </ion-item>
+
+      <div class="attach-row">
+        <input #replyFileInput type="file" accept="image/*" multiple hidden (change)="onReplyFilesSelected($event)" />
+        <ion-button size="small" fill="outline" (click)="replyFileInput.click()">
+          <ion-icon slot="start" name="image-outline"></ion-icon>
+          Gorsel Ekle
+        </ion-button>
+      </div>
+
+      <div class="attach-list" *ngIf="replyAttachments.length">
+        <div class="attach-item" *ngFor="let item of replyAttachments; let i = index">
+          <img [src]="item.url" [alt]="item.name || 'gorsel'" />
+          <ion-button fill="clear" size="small" color="danger" (click)="removeReplyAttachment(i)">
+            <ion-icon name="close-circle-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <ion-button fill="outline" (click)="setStatus('resolved')">Cozuldu Olarak Isaretle</ion-button>
+        <ion-button color="medium" fill="outline" (click)="setStatus('closed')">Kaydi Kapat</ion-button>
+      </div>
+
+      <ion-button expand="block" class="app-primary-btn" [disabled]="isSending" (click)="sendReply()">
+        {{ isSending ? 'Gönderiliyor...' : 'Mesaj Gönder' }}
+      </ion-button>
+    </section>
+  </div>
+
+  <div class="app-form-screen" *ngIf="!ticket && !isLoading">
+    <ion-note>Destek kaydi bulunamadi.</ion-note>
+  </div>
+
+  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+</ion-content>
+

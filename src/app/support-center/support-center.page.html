@@ -1,0 +1,118 @@
+﻿<ion-header translucent="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Destek Merkezi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="app-form-content">
+  <div class="app-form-screen page-shell">
+    <section class="app-section-block list-card">
+      <div class="list-head">
+        <div class="list-head-top">
+          <h2 class="app-section-title">Destek Kayitlarim</h2>
+          <ion-button size="small" fill="outline" (click)="toggleCreateForm()">
+            {{ isCreateOpen ? 'Formu Kapat' : 'Yeni Talep' }}
+          </ion-button>
+        </div>
+        <ion-segment [(ngModel)]="selectedStatus" mode="ios">
+          <ion-segment-button value="all"><ion-label>Tumu</ion-label></ion-segment-button>
+          <ion-segment-button value="open"><ion-label>Acik</ion-label></ion-segment-button>
+          <ion-segment-button value="resolved"><ion-label>Cozuldu</ion-label></ion-segment-button>
+        </ion-segment>
+      </div>
+
+      <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+      <article class="ticket-card" *ngFor="let ticket of filteredTickets" [routerLink]="['/tabs/support', ticket._id]">
+        <div class="top">
+          <strong>{{ ticket.ticketNo }}</strong>
+          <span>{{ statusLabel(ticket.status) }}</span>
+        </div>
+        <h3>{{ ticket.subject }}</h3>
+        <p>{{ ticket.messages[ticket.messages.length - 1]?.message }}</p>
+        <small>{{ ticket.updatedAt | date:'dd.MM.yyyy HH:mm' }}</small>
+      </article>
+
+      <ion-note *ngIf="!isLoading && filteredTickets.length === 0">Destek kaydi bulunamadi.</ion-note>
+    </section>
+
+    <section class="app-section-block form-card" *ngIf="isCreateOpen">
+      <h2 class="app-section-title">Yeni Destek Talebi</h2>
+
+      <div class="active-operations-picker" *ngIf="activeOperations.length && !supportContext">
+        <strong>Aktif işlem secerek hızlı basla</strong>
+        <div class="active-operations-list">
+          <button type="button" class="active-operation-chip" *ngFor="let item of activeOperations" (click)="bindOperation(item)">
+            <span>{{ item.modeLabel }}</span>
+            <small>{{ item.title }}</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="support-context" *ngIf="supportContext">
+        <div>
+          <strong>Operasyon Baglami</strong>
+          <small>{{ contextSummary }}</small>
+        </div>
+        <ion-button fill="clear" size="small" (click)="clearContext()">Temizle</ion-button>
+      </div>
+
+      <div class="template-row">
+        <button type="button" class="template-chip" *ngFor="let template of quickTemplates" (click)="applyTemplate(template)">
+          {{ template.label }}
+        </button>
+      </div>
+
+      <ion-item lines="none" class="input-item">
+        <ion-label position="stacked">Baslik</ion-label>
+        <ion-input [(ngModel)]="form.subject" placeholder="Orn: Ödemem alinmadi"></ion-input>
+      </ion-item>
+
+      <div class="two-col">
+        <ion-item lines="none" class="input-item">
+          <ion-label position="stacked">Kategori</ion-label>
+          <ion-select [(ngModel)]="form.category" interface="popover">
+            <ion-select-option *ngFor="let item of categoryOptions" [value]="item.id">{{ item.label }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="none" class="input-item">
+          <ion-label position="stacked">Oncelik</ion-label>
+          <ion-select [(ngModel)]="form.priority" interface="popover">
+            <ion-select-option *ngFor="let item of priorityOptions" [value]="item.id">{{ item.label }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <ion-item lines="none" class="input-item textarea">
+        <ion-label position="stacked">Mesaj</ion-label>
+        <ion-textarea [(ngModel)]="form.message" rows="4" autoGrow="true" placeholder="Sorununuzu detayli yazin"></ion-textarea>
+      </ion-item>
+
+      <div class="attach-row">
+        <input #createFileInput type="file" accept="image/*" multiple hidden (change)="onCreateFilesSelected($event)" />
+        <ion-button size="small" fill="outline" (click)="createFileInput.click()">
+          <ion-icon slot="start" name="image-outline"></ion-icon>
+          Gorsel Ekle
+        </ion-button>
+      </div>
+
+      <div class="attach-list" *ngIf="createAttachments.length">
+        <div class="attach-item" *ngFor="let item of createAttachments; let i = index">
+          <img [src]="item.url" [alt]="item.name || 'gorsel'" />
+          <ion-button fill="clear" size="small" color="danger" (click)="removeCreateAttachment(i)">
+            <ion-icon name="close-circle-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+      <ion-button expand="block" class="app-primary-btn" [disabled]="isSubmitting" (click)="createTicket()">
+        {{ isSubmitting ? 'Olusturuluyor...' : 'Destek Talebi Olustur' }}
+      </ion-button>
+    </section>
+  </div>
+</ion-content>
+

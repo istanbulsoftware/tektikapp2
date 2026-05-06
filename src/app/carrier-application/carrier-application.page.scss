@@ -1,0 +1,136 @@
+.carrier-apply-screen {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+
+.hero-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-copy h1 {
+  margin: 0 0 6px;
+  color: #234570;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.hero-copy p {
+  margin: 0;
+  color: #6784aa;
+  line-height: 1.55;
+}
+
+.ghost-back-btn {
+  --color: #5d7ea8;
+}
+
+.pending-card {
+  display: grid;
+  gap: 6px;
+  background: linear-gradient(180deg, #fffef2 0%, #fff8da 100%);
+}
+
+.pending-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(220, 176, 48, 0.16);
+  color: #946e00;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.form-card,
+.consent-card {
+  display: grid;
+  gap: 12px;
+}
+
+.input-item,
+.textarea-item,
+.select-item,
+.toggle-item {
+  --background: #fdfefe;
+  --border-radius: 18px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --inner-padding-end: 8px;
+  box-shadow: inset 0 0 0 1px rgba(128, 161, 202, 0.22);
+}
+
+.textarea-item {
+  align-items: flex-start;
+}
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.chip-btn {
+  min-height: 46px;
+  border: 0;
+  border-radius: 16px;
+  background: #f6f9ff;
+  color: #486890;
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(126, 157, 197, 0.24);
+}
+
+.chip-btn.active {
+  background: linear-gradient(180deg, #7bc2ff 0%, #5496eb 100%);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(84, 150, 235, 0.24);
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.upload-card {
+  display: grid;
+  gap: 6px;
+  min-height: 92px;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f9fbff 0%, #eef5ff 100%);
+  box-shadow: inset 0 0 0 1px rgba(122, 155, 198, 0.24);
+  cursor: pointer;
+}
+
+.upload-card span {
+  color: #6f88aa;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.upload-card strong {
+  color: #234570;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.submit-btn {
+  margin-top: 4px;
+}
+
+@media (max-width: 520px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .upload-grid,
+  .chip-grid {
+    grid-template-columns: 1fr;
+  }
+}

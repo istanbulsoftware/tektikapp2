@@ -1,0 +1,131 @@
+﻿<ion-content [fullscreen]="true" class="app-form-content">
+  <div class="app-form-screen page-shell">
+    <section class="pool-hero">
+      <div class="pool-hero-copy">
+        <small class="eyebrow">Taşıyıcı Havuzu</small>
+        <h1>{{ pageTitle }}</h1>
+      </div>
+      <div class="hero-metrics">
+        <span class="hero-stat">{{ offers.length }} teklif</span>
+        <span class="hero-stat" *ngIf="currentMode === 'courier'">{{ nearbyPoolJobs.length }} havuz</span>
+      </div>
+    </section>
+
+    <section class="app-section-block list">
+      <article class="card status-card" *ngIf="currentMode === 'courier'">
+        <div class="status-meta">
+        <span class="status-badge">{{ availabilityLabel }}</span>
+        <span>{{ locationLabel }}</span>
+        <span>Aktif mod: {{ modeLabel }}</span>
+        <span class="socket-badge" [class.connected]="connectionState === 'connected'" [class.connecting]="connectionState === 'connecting'">
+          Socket: {{ connectionState === 'connected' ? 'Bağlı' : connectionState === 'connecting' ? 'Bağlanıyor' : 'Bağlı değil' }}
+        </span>
+      </div>
+      <div class="actions" *ngIf="!locationReady">
+        <ion-button size="small" class="location-btn" (click)="requestLocationAccess()">Konumu Ac</ion-button>
+      </div>
+    </article>
+
+      <div class="section-label" *ngIf="hasOffers">
+        <strong>{{ offerSectionTitle }}</strong>
+        <small *ngIf="hasOffers">{{ offers.length }} teklif</small>
+      </div>
+
+      <article class="card offer-card" *ngFor="let item of offers">
+        <div class="top">
+          <div class="top-copy">
+            <strong>{{ item.title }}</strong>
+            <small>{{ formatDistance(item.distanceKm) }}</small>
+          </div>
+          <span class="price-pill">{{ item.amount | number: '1.2-2' }} TL</span>
+        </div>
+
+        <div class="route-stack">
+          <div class="route-row">
+            <span class="route-dot start"></span>
+            <div>
+              <small>Alis</small>
+              <strong>{{ item.pickupAddress }}</strong>
+            </div>
+          </div>
+          <div class="route-row">
+            <span class="route-dot end"></span>
+            <div>
+              <small>Varis</small>
+              <strong>{{ item.destinationAddress }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta">
+          <small>Teklif saati: {{ item.sentAt | date: 'HH:mm:ss' }}</small>
+        </div>
+
+        <div class="actions">
+          <ion-button size="small" fill="outline" class="reject-btn" (click)="rejectOffer(item)">Reddet</ion-button>
+          <ion-button size="small" class="accept-btn" (click)="acceptOffer(item)">Kabul Et</ion-button>
+        </div>
+      </article>
+
+      <ng-container *ngIf="showNearbyPoolJobs">
+        <div class="section-label">
+          <strong>Yakin Havuz Gönderileri</strong>
+          <small>{{ nearbyPoolJobs.length }} kayit</small>
+        </div>
+
+        <article
+          class="card pool-item"
+          *ngFor="let item of nearbyPoolJobs"
+          [routerLink]="['/pool-job-detail']"
+          [queryParams]="{ id: item.id }">
+          <div class="top">
+            <div class="top-copy">
+              <div class="pool-highlights">
+                <span class="distance-pill">{{ formatDistance(item.distanceKm) }}</span>
+                <span class="price-pill prominent">{{ item.amount | number: '1.2-2' }} TL</span>
+              </div>
+            </div>
+            <small class="pool-time">{{ formatCreatedAgo(item.createdAt) }}</small>
+          </div>
+
+          <div class="pool-facts">
+            <span class="fact-chip">{{ getPoolServiceTypeLabel(item.serviceType) }}</span>
+            <span class="fact-chip">{{ getPoolVehicleTypeLabel(item.vehicleType) }}</span>
+            <span class="fact-chip">{{ getPoolPackageTypeLabel(item) }}</span>
+          </div>
+
+          <div class="route-stack">
+            <div class="route-row">
+              <span class="route-dot start"></span>
+              <div>
+                <small>Alis</small>
+                <strong>{{ item.pickupAddress }}</strong>
+              </div>
+            </div>
+            <div class="route-row">
+              <span class="route-dot end"></span>
+              <div>
+                <small>Varis</small>
+                <strong>{{ item.destinationAddress }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="meta">
+            <small class="meta-link">Detaya gir</small>
+          </div>
+        </article>
+      </ng-container>
+
+      <article class="card empty-card" *ngIf="!hasAnyItems && !isLoading">
+        <div class="section-head">
+          <div>
+            <strong>{{ offerEmptyTitle }}</strong>
+            <p>{{ offerEmptyText }}</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+</ion-content>
+

@@ -1,0 +1,65 @@
+.settings-wrap {
+  display: grid;
+  gap: 12px;
+}
+
+.settings-summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(28, 47, 92, 0.96), rgba(53, 108, 153, 0.9));
+  color: #fff;
+}
+
+.settings-summary-card h2 {
+  margin: 4px 0 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.settings-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  opacity: 0.8;
+}
+
+.status-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+ion-item {
+  --border-radius: 14px;
+  --background: rgba(255, 255, 255, 0.95);
+  --padding-start: 16px;
+  --inner-padding-end: 14px;
+  box-shadow: inset 0 0 0 1px rgba(183, 205, 240, 0.72);
+}
+
+ion-label h3 {
+  margin-bottom: 4px;
+  color: #1d457d;
+  font-weight: 700;
+}
+
+ion-label p {
+  margin: 0;
+  color: #6180a5;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 480px) {
+  .status-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-summary-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

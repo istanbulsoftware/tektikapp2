@@ -1,0 +1,131 @@
+﻿<ion-header translucent="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Adreslerim</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="app-form-content">
+  <div class="app-form-screen">
+    <section class="app-section-block form-wrap">
+      <div class="form-title">
+        <h2>{{ isFormOpen ? (editingAddressId ? 'Adresi Duzenle' : 'Yeni Adres Ekle') : 'Adres Formu' }}</h2>
+        <ion-button size="small" fill="outline" *ngIf="!isFormOpen" (click)="openCreateForm()">Yeni Adres</ion-button>
+        <ion-button fill="clear" size="small" *ngIf="isFormOpen" (click)="cancelEdit()">Iptal</ion-button>
+      </div>
+
+      <ng-container *ngIf="isFormOpen">
+      <label class="search-label">Google Maps ile Ara</label>
+      <div class="search-row">
+        <input
+          #searchInput
+          class="maps-search-input"
+          type="text"
+          [(ngModel)]="searchText"
+          placeholder="Adres ara veya manuel gir" />
+        <ion-button size="small" fill="outline" (click)="tryUseTypedAddress()">Kullan</ion-button>
+      </div>
+      <ion-note class="maps-note" *ngIf="mapsLoading">Harita yükleniyor...</ion-note>
+      <ion-note class="maps-note" color="danger" *ngIf="cityError">{{ cityError }}</ion-note>
+
+      <div class="quick-labels">
+        <button
+          type="button"
+          class="quick-label"
+          *ngFor="let item of quickLabelOptions"
+          [class.active]="isQuickLabelSelected(item)"
+          (click)="applyQuickLabel(item)">
+          {{ item === 'Is' ? 'İş' : item === 'Diger' ? 'Diğer' : item }}
+        </button>
+      </div>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Adres Basligi</ion-label>
+        <ion-input [(ngModel)]="form.label" placeholder="Ev, Is, Depo..."></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Konum Bilgisi</ion-label>
+        <ion-input [(ngModel)]="form.addressLine" placeholder="Sokak, mahalle, ilce"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Konum Aciklamasi</ion-label>
+        <ion-input [(ngModel)]="form.locationInfo" placeholder="Site, blok, bina adi vb."></ion-input>
+      </ion-item>
+
+      <div class="coordinate-grid">
+        <ion-item lines="none">
+          <ion-label position="stacked">Kapi No</ion-label>
+          <ion-input [(ngModel)]="form.buildingNo" placeholder="No"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Kat</ion-label>
+          <ion-input [(ngModel)]="form.floor" placeholder="Kat"></ion-input>
+        </ion-item>
+      </div>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Ilgili Kisisi (Opsiyonel)</ion-label>
+        <ion-input [(ngModel)]="form.contactName" placeholder="Ad Soyad"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Ilgili Telefon (Opsiyonel)</ion-label>
+        <ion-input [(ngModel)]="form.contactPhone" type="tel" placeholder="05xx xxx xx xx"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Yol Tarifi</ion-label>
+        <ion-textarea rows="2" autoGrow="true" [(ngModel)]="form.directions" placeholder="Tarif ekleyin"></ion-textarea>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Not</ion-label>
+        <ion-textarea rows="2" autoGrow="true" [(ngModel)]="form.note" placeholder="Ek not"></ion-textarea>
+      </ion-item>
+
+      <ion-button expand="block" class="save-btn" [disabled]="isSaving" (click)="saveAddress()">
+        {{ editingAddressId ? 'Degisiklikleri Kaydet' : 'Adresi Kaydet' }}
+      </ion-button>
+      </ng-container>
+    </section>
+
+    <section class="app-section-block list-wrap">
+      <div class="list-head">
+        <h2 class="app-section-title">Adreslerim</h2>
+      </div>
+
+      <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+      <article class="address-item" *ngFor="let item of addresses" (click)="startEdit(item)">
+        <ion-icon name="location-outline"></ion-icon>
+        <div class="address-main">
+          <strong>
+            {{ item.label }}
+            <span class="label-badge" *ngIf="item.label === 'Ev'">Ev</span>
+            <span class="label-badge work" *ngIf="item.label === 'Is' || item.label === 'İş'">İş</span>
+            <span class="label-badge other" *ngIf="item.label === 'Diger' || item.label === 'Diğer'">Diğer</span>
+            <span class="favorite-badge" *ngIf="item.isFavorite">Favori</span>
+          </strong>
+          <p>{{ item.addressLine }}</p>
+          <small *ngIf="item.locationInfo">{{ item.locationInfo }}</small>
+          <small *ngIf="item.buildingNo || item.floor">Kapi: {{ item.buildingNo || '-' }} - Kat: {{ item.floor || '-' }}</small>
+        </div>
+        <div class="actions" (click)="$event.stopPropagation()">
+          <ion-button fill="clear" size="small" (click)="toggleFavorite(item, $event)">
+            {{ item.isFavorite ? 'Yildizi Kaldir' : 'Favori Yap' }}
+          </ion-button>
+          <ion-button fill="clear" size="small" (click)="startEdit(item)">Duzenle</ion-button>
+          <ion-button fill="clear" size="small" color="danger" (click)="deleteAddress(item)">Sil</ion-button>
+        </div>
+      </article>
+
+      <ion-note *ngIf="!isLoading && addresses.length === 0">Kayitli adres bulunamadi.</ion-note>
+    </section>
+  </div>
+</ion-content>
+

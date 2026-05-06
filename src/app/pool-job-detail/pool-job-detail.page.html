@@ -1,0 +1,98 @@
+﻿<div class="ion-page">
+  <ion-header class="pool-detail-header">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button fill="clear" class="app-back-btn" routerLink="/tabs/carrier-pool">
+          <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      <ion-title>Havuz Gönderisi</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true" class="app-form-content">
+    <div class="app-form-screen page-shell pool-job-detail-shell">
+    <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+    <ng-container *ngIf="item as data">
+      <section class="detail-card hero-card">
+        <div class="hero-copy">
+          <div class="hero-pill-row">
+            <span class="hero-pill service">{{ serviceTypeLabel }}</span>
+            <span class="hero-pill time">{{ createdAgoLabel }}</span>
+          </div>
+          <h2>{{ packageTypeLabel }}</h2>
+          <p>{{ data.dropoffs.length }} teslimat, {{ data.routeDistanceKm | number: '1.1-1' }} km rota</p>
+        </div>
+        <div class="hero-price">
+          <small>Toplam kazanc</small>
+          <strong>{{ data.amount | number: '1.2-2' }} TL</strong>
+        </div>
+      </section>
+
+      <section class="detail-card meta-grid">
+        <div class="meta-item">
+          <span>Size Uzaklik</span>
+          <strong>{{ data.distanceFromCourierKm !== null ? (data.distanceFromCourierKm | number: '1.1-1') + ' km' : 'Konum bekleniyor' }}</strong>
+        </div>
+        <div class="meta-item">
+          <span>Rota</span>
+          <strong>{{ data.routeDistanceKm | number: '1.1-1' }} km</strong>
+        </div>
+        <div class="meta-item">
+          <span>Araç</span>
+          <strong>{{ vehicleTypeLabel }}</strong>
+        </div>
+        <div class="meta-item">
+          <span>Paket</span>
+          <strong>{{ packageTypeLabel }}</strong>
+        </div>
+        <div class="meta-item">
+          <span>Gönderi tipi</span>
+          <strong>{{ serviceTypeLabel }}</strong>
+        </div>
+        <div class="meta-item">
+          <span>Agirlik</span>
+          <strong>{{ weightTierLabel }}</strong>
+        </div>
+      </section>
+
+      <section class="detail-card">
+        <h2 class="section-title">Konumlar</h2>
+        <div class="address-block">
+          <small>Alis noktasi</small>
+          <strong>{{ data.pickup.label || 'Cikis Adresi' }}</strong>
+          <p>{{ data.pickup.addressLine }}</p>
+        </div>
+        <div class="address-block" *ngFor="let drop of data.dropoffs; let i = index">
+          <small>Teslimat {{ i + 1 }}</small>
+          <strong>{{ drop.label || ('Teslimat ' + (i + 1)) }}</strong>
+          <p>{{ drop.addressLine }}</p>
+        </div>
+      </section>
+
+      <section class="detail-card" *ngIf="data.customer">
+        <h2 class="section-title">Musteri</h2>
+        <div class="customer-row">
+          <div>
+            <strong>{{ maskedCustomerName }}</strong>
+            <p>Musteri bilgileri kabul sonrasi acilir.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-card info-card">
+        <p>Bu isi kabul edersen görev listenize dusecek ve müsaitlik durumunuz mesgul olarak guncellenecek.</p>
+      </section>
+    </ng-container>
+    </div>
+  </ion-content>
+
+  <ion-footer class="pool-detail-footer" *ngIf="item">
+    <div class="bottom-actions">
+      <ion-button class="reject-btn" fill="solid" (click)="reject()" [disabled]="isSubmitting">Reddet</ion-button>
+      <ion-button class="accept-btn" fill="solid" (click)="accept()" [disabled]="isSubmitting">Kabul Et</ion-button>
+    </div>
+  </ion-footer>
+</div>
+

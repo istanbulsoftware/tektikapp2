@@ -1,0 +1,39 @@
+<div class="ion-page">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>{{ getScopeTitle() }}</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="reviews-page">
+    <div class="page-shell">
+      <ion-segment mode="ios" [value]="scope" (ionChange)="onScopeChange($event.detail.value)">
+        <ion-segment-button value="given">Yaptigim</ion-segment-button>
+        <ion-segment-button value="received">Aldigim</ion-segment-button>
+      </ion-segment>
+
+      <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+      <section class="review-list" *ngIf="items.length; else emptyState">
+        <article class="review-card" *ngFor="let item of items">
+          <div class="review-head">
+            <strong>{{ item.counterpart?.fullName || '-' }}</strong>
+            <span class="stars">{{ '★'.repeat(item.rating) }}{{ '☆'.repeat(5 - item.rating) }}</span>
+          </div>
+          <small class="review-meta">
+            {{ getOperationLabel(item) }} · {{ (item.updatedAt || item.createdAt) | date: 'dd.MM.yyyy HH:mm' }}
+          </small>
+          <p class="review-comment" *ngIf="item.comment">{{ item.comment }}</p>
+        </article>
+      </section>
+
+      <ng-template #emptyState>
+        <section class="empty-state" *ngIf="!isLoading">
+          <h3>Yorum bulunamadi</h3>
+          <p>Bu sekmede henuz yorum kaydi yok.</p>
+        </section>
+      </ng-template>
+    </div>
+  </ion-content>
+</div>
+

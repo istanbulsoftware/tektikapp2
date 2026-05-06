@@ -1,0 +1,235 @@
+<ion-content [fullscreen]="false" class="carrier-jobs-page">
+  <div class="page-shell carrier-jobs-shell">
+    <header class="jobs-page-title">
+      <h1>Aktif Görevler</h1>
+    </header>
+
+    <section class="jobs-list" *ngIf="items.length; else emptyJobs">
+      <article class="job-card" *ngFor="let item of items; let i = index">
+        <div class="job-order-title">{{ i + 1 }}. Aktif Gönderi</div>
+
+        <ion-button
+          *ngIf="canShowShipmentExtraActions(item)"
+          class="top-actions-btn premium-actions-btn"
+          fill="solid"
+          size="small"
+          (click)="openShipmentActions(item)"
+        >
+          İşlemler
+        </ion-button>
+
+        <div class="job-top">
+          <div>
+            <h2 *ngIf="item.operationType !== 'shipment'">{{ item.title }}</h2>
+          </div>
+          <span class="payment-chip">{{ getPaymentTypeLabel(item) }}</span>
+        </div>
+
+        <div class="job-meta top-meta">
+          <article class="meta-pill amount-pill">
+            <small>?cret</small>
+            <strong>{{ item.amount | number: '1.2-2' }} TL</strong>
+          </article>
+          <article class="meta-pill">
+            <small>Mesafe</small>
+            <strong>{{ item.distanceKm | number: '1.1-1' }} km</strong>
+          </article>
+          <article class="meta-pill">
+            <small>G?ncelleme</small>
+            <strong>{{ item.updatedAt | date: 'dd.MM.yyyy HH:mm' }}</strong>
+          </article>
+        </div>
+
+        <div class="job-customer">
+          <button type="button" class="chat-icon-btn" (click)="openCustomerChat(item)" aria-label="Sohbet">
+            <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+          </button>
+          <ion-icon class="customer-icon" name="person-circle-outline"></ion-icon>
+          <div>
+            <strong>{{ item.customerName }}</strong>
+            <small *ngIf="item.customerPhone">{{ item.customerPhone }}</small>
+          </div>
+          <ion-button
+            *ngIf="canShowReviewButton(item)"
+            class="review-btn"
+            fill="solid"
+            size="small"
+            [color]="isReviewed(item) ? 'success' : 'primary'"
+            (click)="openReviewModal(item)"
+          >
+            {{ isReviewed(item) ? 'De?erlendirildi' : 'Puanla' }}
+          </ion-button>
+        </div>
+
+        <div class="dropoff-list" *ngIf="item.operationType === 'shipment'">
+          <article class="dropoff-item pickup-item" [ngClass]="{ 'is-completed': isPickupCompleted(item), 'is-next': !isPickupCompleted(item) }">
+            <div class="dropoff-main">
+              <small>Paket Alış</small>
+              <strong>{{ item.pickupAddress }}</strong>
+            </div>
+            <ion-button
+              class="dropoff-action-btn pickup-btn"
+              [ngClass]="{ 'done-btn': isPickupCompleted(item), 'next-btn': !isPickupCompleted(item) }"
+              [disabled]="isPickupActionDisabled(item)"
+              (click)="onPickupAction(item)"
+            >
+              {{ getPickupActionLabel(item) }}
+            </ion-button>
+          </article>
+        </div>
+
+        <div class="handover-panel" *ngIf="isHandoverPending(item)">
+          <div class="handover-title">Paket Kurye Devrinde</div>
+          <small *ngIf="item.handover?.handoverLocation?.addressLine">Teslim noktası: {{ item.handover?.handoverLocation?.addressLine }}</small>
+          <small *ngIf="item.handover?.note">Not: {{ item.handover?.note }}</small>
+          <ion-button
+            *ngIf="isHandoverFromCourier(item)"
+            class="handover-btn"
+            [disabled]="!!item.handover?.fromCourierConfirmedAt"
+            (click)="confirmHandover(item)"
+          >
+            {{ item.handover?.fromCourierConfirmedAt ? 'Devreden Onayı Verildi' : 'Paketi Devrettim' }}
+          </ion-button>
+          <ion-button
+            *ngIf="isHandoverToCourier(item)"
+            class="handover-btn receive"
+            [disabled]="!!item.handover?.toCourierConfirmedAt"
+            (click)="confirmHandover(item)"
+          >
+            {{ item.handover?.toCourierConfirmedAt ? 'Devralan Onayı Verildi' : 'Paketi Teslim Aldım' }}
+          </ion-button>
+        </div>
+
+        <div class="job-route" *ngIf="item.operationType !== 'shipment'">
+          <div>
+            <small>Alış</small>
+            <strong>{{ item.pickupAddress }}</strong>
+          </div>
+          <div>
+            <small>Varış</small>
+            <strong>{{ item.destinationAddress }}</strong>
+          </div>
+        </div>
+
+        <div class="job-meta" *ngIf="item.operationType === 'shipment' && (item.totalDropoffCount || 0) > 1">
+          <span>Teslimat: {{ item.completedDropoffCount || 0 }} / {{ item.totalDropoffCount }}</span>
+        </div>
+
+        <div class="dropoff-list" *ngIf="item.operationType === 'shipment' && (item.dropoffSteps?.length || 0) > 0">
+          <article
+            class="dropoff-item delivery-item"
+            *ngFor="let step of item.dropoffSteps"
+            [ngClass]="{
+              'is-completed': step.isCompleted,
+              'is-next': !step.isCompleted && item.status === 'transferred',
+              'is-pending': !step.isCompleted && item.status !== 'transferred'
+            }"
+          >
+            <div class="dropoff-main">
+              <small>{{ step.label }}</small>
+              <strong>{{ step.address }}</strong>
+            </div>
+            <ion-button
+              class="dropoff-action-btn delivery-btn"
+              [ngClass]="{ 'done-btn': step.isCompleted, 'next-btn': !step.isCompleted && item.status === 'transferred' }"
+              [disabled]="isDropoffActionDisabled(item, step)"
+              (click)="onDropoffAction(item, step.index)"
+            >
+              {{ getDropoffActionLabel(item, step) }}
+            </ion-button>
+          </article>
+        </div>
+
+        <div class="job-meta" *ngIf="isCashRestaurantOrder(item)">
+          <span>Kapıda nakit</span>
+          <span>{{ item.cashSettlementStatus === 'restaurant_received' ? 'Restoran kapatt?' : '?cret sizin kasanizda' }}</span>
+        </div>
+
+        <p class="job-note" *ngIf="isCashRestaurantOrder(item)">
+          Nakit siparişlerde resmi kapanış restoran tarafının <strong>Teslim Aldım</strong> onayı ile yapılır.
+        </p>
+
+        <div class="job-actions" *ngIf="shouldShowPrimaryAction(item)">
+          <ion-button class="primary-btn" [disabled]="isPrimaryActionDisabled(item)" (click)="onPrimaryAction(item)">{{ getNextLabel(item) }}</ion-button>
+        </div>
+      </article>
+    </section>
+
+    <ng-template #emptyJobs>
+      <section class="empty-jobs" *ngIf="!isLoading">
+        <div class="empty-jobs-icon">
+          <ion-icon name="albums-outline"></ion-icon>
+        </div>
+        <h2>Bu filtrede görev yok</h2>
+        <p>Yeni teklifler geldiğinde ya da aktif bir görev aldığınızda bu listede görünecek.</p>
+      </section>
+    </ng-template>
+  </div>
+</ion-content>
+  <ion-modal [isOpen]="isPackagedDelegateModalOpen" (didDismiss)="closePackagedDelegateModal()" cssClass="packaged-delegate-ion-modal">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Paketli Devir</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closePackagedDelegateModal()">Kapat</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="packaged-delegate-content">
+        <div class="packaged-delegate-body">
+          <div class="delegate-info-card">
+            <strong>Kesin Konum Zorunlu</strong>
+            <small>Yeni kurye bu doğrulanan noktaya yönlendirilir.</small>
+          </div>
+
+          <ion-item lines="none" class="delegate-field">
+            <ion-label position="stacked">Konum Kaynağı</ion-label>
+            <ion-select [(ngModel)]="packagedDelegateSource" (ionChange)="onPackagedSourceChange()">
+              <ion-select-option value="current">Mevcut Konum</ion-select-option>
+              <ion-select-option value="manual">Manuel Adres</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item lines="none" class="delegate-field">
+            <ion-label position="stacked">Teslim Noktası</ion-label>
+            <ion-input [(ngModel)]="packagedDelegateAddress" placeholder="Açık adres girin"></ion-input>
+          </ion-item>
+
+          <div class="delegate-actions-row">
+            <ion-button fill="outline" (click)="packagedDelegateSource === 'current' ? resolveFromCurrentLocation() : resolveManualAddress()" [disabled]="packagedDelegateResolving">
+              {{ packagedDelegateSource === 'current' ? 'Mevcut Konumu Doğrula' : 'Adresi Doğrula' }}
+            </ion-button>
+            <ion-button fill="clear" color="medium" *ngIf="packagedDelegateAddress" (click)="resolveManualAddress()" [disabled]="packagedDelegateResolving">
+              Haritadan Kontrol
+            </ion-button>
+          </div>
+
+          <div class="delegate-resolved" *ngIf="hasResolvedPackagedLocation">
+            <strong>{{ packagedDelegateResolvedLabel || 'Konum doğrulandı' }}</strong>
+            <span>{{ packagedDelegateLat | number:'1.6-6' }}, {{ packagedDelegateLng | number:'1.6-6' }}</span>
+          </div>
+
+          <div class="delegate-map" *ngIf="packagedDelegateMapUrl">
+            <iframe [src]="packagedDelegateMapUrl" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <ion-item lines="none" class="delegate-field textarea-field">
+            <ion-label position="stacked">Paket Durumu Notu</ion-label>
+            <ion-textarea [(ngModel)]="packagedDelegateNote" autoGrow="true" rows="4" placeholder="Örn: Paket sağlam, mühürlü, 2 parça."></ion-textarea>
+          </ion-item>
+        </div>
+      </ion-content>
+
+      <ion-footer class="delegate-footer">
+        <ion-toolbar>
+          <ion-button expand="block" class="delegate-submit-btn" [disabled]="!hasResolvedPackagedLocation || !packagedDelegateNote.trim() || !packagedDelegateAddress.trim()" (click)="submitPackagedDelegate()">
+            Devir Talebi Oluştur
+          </ion-button>
+        </ion-toolbar>
+      </ion-footer>
+    </ng-template>
+  </ion-modal>
+
+

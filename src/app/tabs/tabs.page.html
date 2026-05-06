@@ -1,0 +1,83 @@
+<div class="tabs-shell" [class.customer-shell]="showCustomerHeader">
+  <ion-header *ngIf="showCustomerHeader" class="customer-header ion-no-border">
+    <ion-toolbar class="customer-toolbar">
+      <ion-buttons slot="start">
+        <ion-button class="header-mode-btn" fill="clear" (click)="openModeSelect($event)">
+          <ion-icon slot="start" name="apps-outline"></ion-icon>
+          <span>Mod Sec</span>
+        </ion-button>
+      </ion-buttons>
+
+      <ion-buttons slot="end" class="customer-header-actions">
+        <ion-button class="header-action-btn" fill="clear" [class.active]="isHeaderListActive" [routerLink]="headerListRoute">
+          <ion-icon [name]="headerListIcon"></ion-icon>
+        </ion-button>
+        <ion-button class="header-action-btn" fill="clear" [class.active]="isNotificationsActive" routerLink="/tabs/customer-notifications">
+          <ion-icon name="notifications-outline"></ion-icon>
+        </ion-button>
+        <ion-button class="header-action-btn chat-header-btn" fill="clear" routerLink="/tabs/chat">
+          <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+          <span class="chat-unread-badge" *ngIf="chatUnreadCount > 0">{{ chatUnreadCount > 99 ? '99+' : chatUnreadCount }}</span>
+        </ion-button>
+        <ion-button class="header-action-btn profile" fill="clear" [class.active]="isAccountActive" routerLink="/tabs/account">
+          <ion-icon name="person-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-header *ngIf="showCarrierHeader" class="customer-header ion-no-border">
+    <ion-toolbar class="customer-toolbar">
+      <ion-buttons slot="start">
+        <ion-button class="header-mode-btn" fill="clear" routerLink="/tabs/carrier-workbench">
+          <ion-icon slot="start" name="speedometer-outline"></ion-icon>
+          <span>{{ carrierHeaderTitle }}</span>
+        </ion-button>
+      </ion-buttons>
+
+      <ion-buttons slot="end" class="customer-header-actions">
+        <ion-button class="header-action-btn" fill="clear" [class.active]="isCarrierJobsActive" routerLink="/tabs/carrier-jobs">
+          <ion-icon name="trail-sign-outline"></ion-icon>
+        </ion-button>
+        <ion-button class="header-action-btn" fill="clear" [class.active]="isNotificationsActive" routerLink="/tabs/carrier-pool">
+          <ion-icon name="notifications-outline"></ion-icon>
+        </ion-button>
+        <ion-button class="header-action-btn chat-header-btn" fill="clear" routerLink="/tabs/chat">
+          <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+          <span class="chat-unread-badge" *ngIf="chatUnreadCount > 0">{{ chatUnreadCount > 99 ? '99+' : chatUnreadCount }}</span>
+        </ion-button>
+        <ion-button class="header-action-btn profile" fill="clear" [class.active]="isAccountActive" routerLink="/tabs/account">
+          <ion-icon name="person-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-tabs [class.customer-tabs]="showCustomerHeader || showCarrierHeader" [class.with-customer-header]="showCustomerHeader || showCarrierHeader">
+    <ion-tab-bar
+      *ngIf="showBottomTabBar"
+      slot="bottom"
+      [class.taxi-mode]="currentMode === 'taxi'"
+      [class.tow-mode]="currentMode === 'tow'">
+      <ion-tab-button [tab]="firstTab.tab" [href]="firstTab.href">
+        <ion-icon [name]="firstTab.icon"></ion-icon>
+      </ion-tab-button>
+
+      <ion-tab-button [tab]="secondTab.tab" [href]="secondTab.href">
+        <ion-icon [name]="secondTab.icon"></ion-icon>
+      </ion-tab-button>
+
+      <ion-tab-button *ngIf="!isSingleCarrierUser" tab="mode-switch" href="#" class="mode-switch-tab" (click)="openModeSelect($event)">
+        <ion-icon name="apps-outline" class="mode-switch-icon"></ion-icon>
+      </ion-tab-button>
+
+      <ion-tab-button tab="customer-notifications" [href]="notificationsRoute">
+        <ion-icon name="notifications-outline"></ion-icon>
+      </ion-tab-button>
+
+      <ion-tab-button tab="account" href="/tabs/account">
+        <ion-icon name="person-outline"></ion-icon>
+      </ion-tab-button>
+    </ion-tab-bar>
+  </ion-tabs>
+</div>

@@ -1,0 +1,66 @@
+<ion-content [fullscreen]="true" class="app-form-content type-content">
+  <div class="app-form-screen type-screen">
+    <div class="app-soft-glow app-soft-glow-top"></div>
+    <div class="app-soft-glow app-soft-glow-bottom"></div>
+
+    <div class="type-center">
+      <header class="type-header">
+        <h1>Kullanıcı Seçimi</h1>
+        <p>Kayıt olmadan önce hesabınızı nasıl kullanacağınızı seçin.</p>
+      </header>
+
+      <section class="app-section-block user-type-block">
+        <div class="app-option-stack user-type-list">
+          <button
+            type="button"
+            class="app-option-card user-type-card"
+            *ngFor="let type of userTypes"
+            [class.active]="selectedAccountTypeId === type.id"
+            (click)="selectUserType('account', type.id)">
+            <ion-icon class="app-option-icon" [name]="type.icon"></ion-icon>
+            <div class="app-option-text">
+              <strong>{{ type.label }}</strong>
+              <small class="type-description">{{ type.description }}</small>
+            </div>
+            <div class="app-select-dot" *ngIf="selectedAccountTypeId === type.id">
+              <ion-icon name="checkmark-outline"></ion-icon>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <header class="type-header section-header">
+        <h1>Taşıyıcı Olmak İstiyorum</h1>
+        <p>Taşıyıcı olmak istiyorsanız tipinizi seçin, kayıt sonrası başvuru formuna geçin.</p>
+      </header>
+
+      <section class="app-section-block user-type-block">
+        <div class="app-option-stack user-type-list carrier-type-list">
+          <button
+            type="button"
+            class="app-option-card user-type-card"
+            *ngFor="let type of carrierTypes"
+            [class.active]="selectedCarrierTypeId === type.id"
+            (click)="selectUserType('carrier', type.id)">
+            <ion-icon class="app-option-icon" [name]="type.icon"></ion-icon>
+            <div class="app-option-text">
+              <strong>{{ type.label }}</strong>
+              <small class="type-description">{{ type.description }}</small>
+            </div>
+            <div class="app-select-dot" *ngIf="selectedCarrierTypeId === type.id">
+              <ion-icon name="checkmark-outline"></ion-icon>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <ion-button
+        expand="block"
+        class="app-primary-btn continue-btn"
+        (click)="continue()"
+        [disabled]="!canContinueToShipment">
+        {{ selectedCarrierTypeId ? 'Kayıt Ol ve Başvuruya Geç' : 'Devam Et' }}
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

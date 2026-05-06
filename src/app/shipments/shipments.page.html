@@ -1,0 +1,113 @@
+﻿<ion-content [fullscreen]="true" class="app-form-content">
+  <div class="app-form-screen page-shell">
+    <div class="app-soft-glow app-soft-glow-top"></div>
+    <div class="app-soft-glow app-soft-glow-bottom"></div>
+
+    <section class="app-section-block sticky-filters">
+      <div class="filters">
+        <button class="chip" [class.active]="filter==='active'" (click)="filter='active'">
+          <ion-icon name="flash-outline"></ion-icon>
+          <span>Aktif</span>
+        </button>
+        <button class="chip" [class.active]="filter==='upcoming'" (click)="filter='upcoming'">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>Gelecek</span>
+        </button>
+        <button class="chip" [class.active]="filter==='past'" (click)="filter='past'">
+          <ion-icon name="archive-outline"></ion-icon>
+          <span>Geçmiş</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="app-section-block list">
+      <article class="card" *ngFor="let item of filteredShipments">
+        <div class="top">
+          <div class="title-stack">
+            <strong>{{ item.title }}</strong>
+            <small class="code">{{ item.id }}</small>
+          </div>
+          <div class="top-right">
+            <span class="status-pill" [class.success]="item.statusTone === 'success'" [class.warning]="item.statusTone === 'warning'" [class.muted]="item.statusTone === 'muted'">{{ item.status }}</span>
+            <strong class="price">{{ item.price }}</strong>
+          </div>
+        </div>
+        <div class="summary-row">
+          <span><ion-icon name="cube-outline"></ion-icon>{{ item.dropoffCount }} teslimat</span>
+          <span><ion-icon name="time-outline"></ion-icon>{{ item.eta }}</span>
+          <span><ion-icon name="calendar-outline"></ion-icon>{{ item.createdLabel }}</span>
+        </div>
+        <div class="mini-route">
+          <div class="route-line"></div>
+          <div class="route-stop">
+            <span class="pin start"></span>
+            <div class="route-copy">
+              <em>Cikis</em>
+              <strong>{{ item.origin }}</strong>
+            </div>
+          </div>
+          <div class="route-stop">
+            <span class="pin end"></span>
+            <div class="route-copy">
+              <em>Varis</em>
+              <strong>{{ item.destination }}</strong>
+            </div>
+          </div>
+        </div>
+        <div class="carrier-chip" *ngIf="item.carrierName">
+          <ion-icon name="person-outline"></ion-icon>
+          <span>{{ item.carrierName }}</span>
+        </div>
+        <div class="rating-chip" *ngIf="item.reviewLabel">
+          <ion-icon name="star"></ion-icon>
+          <span>{{ item.reviewLabel }}</span>
+        </div>
+        <div class="review-pending-chip" *ngIf="item.reviewPending">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          <span>Puanlama bekliyor</span>
+        </div>
+        <div class="live-chip" *ngIf="item.eta !== '-' || item.liveSummary !== 'Canli takip bekleniyor'">
+          <ion-icon name="navigate-circle-outline"></ion-icon>
+          <span>{{ item.liveSummary }}</span>
+        </div>
+        <div class="progress-wrap">
+          <ion-progress-bar [value]="item.progress / 100"></ion-progress-bar>
+        </div>
+        <div class="actions">
+          <ion-button
+            size="small"
+            fill="outline"
+            [routerLink]="item.period === 'past' ? ['/shipment-create'] : [item.period === 'upcoming' ? '/shipment-detail' : (item.dispatchState === 'searching' ? '/operation-search' : '/shipment-detail')]"
+            [queryParams]="item.period === 'past' ? { repeatId: item.rawId } : (item.period === 'upcoming' ? { id: item.rawId } : (item.dispatchState === 'searching' ? { type: 'shipment', id: item.rawId } : { id: item.rawId }))">
+            {{ getPrimaryActionLabel(item) }}
+          </ion-button>
+          <ion-button
+            size="small"
+            fill="outline"
+            color="medium"
+            *ngIf="item.period === 'past'"
+            [routerLink]="['/shipment-detail']"
+            [queryParams]="{ id: item.rawId }">
+            {{ getDetailActionLabel(item) }}
+          </ion-button>
+          <ion-button
+            size="small"
+            *ngIf="item.dispatchState !== 'searching' && item.period !== 'past'"
+            [routerLink]="['/shipment-map-track']"
+            [queryParams]="{ id: item.rawId }">
+            Harita Takip
+          </ion-button>
+          <ion-button
+            size="small"
+            color="danger"
+            fill="clear"
+            *ngIf="item.dispatchState === 'searching'"
+            (click)="cancelShipment(item)">
+            Iptal Et
+          </ion-button>
+        </div>
+      </article>
+    </section>
+  </div>
+</ion-content>
+
